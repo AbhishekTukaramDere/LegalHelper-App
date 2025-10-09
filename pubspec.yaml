@@ -9,6 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  get: ^4.6.6
+  firebase_core: ^2.24.2
+  # firebase_auth: ^4.16.0
+  cloud_firestore: ^4.14.0
   google_fonts: ^6.3.2
   smooth_page_indicator: ^1.2.0
   
