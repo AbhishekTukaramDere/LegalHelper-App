@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
 import '../controllers/auth_controller.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends GetView<AuthController> {
   const RegisterScreen({Key? key}) : super(key: key);
@@ -9,54 +11,56 @@ class RegisterScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Register')),
+      backgroundColor: AppColors.backgroundLight,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          onPressed: () => Get.back(),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 20),
-
+              // Title
               const Text(
                 'Create Account',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                ),
               ),
 
               const SizedBox(height: 8),
 
               const Text(
-                'Sign up to get started',
-                style: TextStyle(fontSize: 16, color: Colors.grey),
-                textAlign: TextAlign.center,
+                'Join us and get legal assistance',
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
               ),
 
               const SizedBox(height: 40),
 
               // Name Field
-              TextField(
-                decoration: InputDecoration(
-                  labelText: 'Full Name',
-                  prefixIcon: const Icon(Icons.person_outline),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
+              _CustomTextField(
+                controller: controller.nameController,
+                label: 'Full Name',
+                hint: 'Enter your full name',
+                prefixIcon: Icons.person_outline,
               ),
 
               const SizedBox(height: 16),
 
               // Email Field
-              TextField(
+              _CustomTextField(
                 controller: controller.emailController,
-                decoration: InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: const Icon(Icons.email_outlined),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
+                label: AppStrings.email,
+                hint: 'Enter your email',
+                prefixIcon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
               ),
 
@@ -64,93 +68,107 @@ class RegisterScreen extends GetView<AuthController> {
 
               // Password Field
               Obx(
-                () => TextField(
+                () => _CustomTextField(
                   controller: controller.passwordController,
+                  label: AppStrings.password,
+                  hint: 'Create a password',
+                  prefixIcon: Icons.lock_outline,
                   obscureText: !controller.isPasswordVisible.value,
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        controller.isPasswordVisible.value
-                            ? Icons.visibility
-                            : Icons.visibility_off,
-                      ),
-                      onPressed: controller.togglePasswordVisibility,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      controller.isPasswordVisible.value
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                      color: AppColors.textSecondary,
                     ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    onPressed: controller.togglePasswordVisibility,
                   ),
                 ),
               ),
 
               const SizedBox(height: 16),
 
-              // Role Selection
-              DropdownButtonFormField<String>(
-                decoration: InputDecoration(
-                  labelText: 'Select Role',
-                  prefixIcon: const Icon(Icons.work_outline),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+              // Confirm Password Field
+              Obx(
+                () => _CustomTextField(
+                  controller: controller.confirmPasswordController,
+                  label: AppStrings.confirmPassword,
+                  hint: 'Confirm your password',
+                  prefixIcon: Icons.lock_outline,
+                  obscureText: !controller.isConfirmPasswordVisible.value,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      controller.isConfirmPasswordVisible.value
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                      color: AppColors.textSecondary,
+                    ),
+                    onPressed: controller.toggleConfirmPasswordVisibility,
                   ),
                 ),
-                items: const [
-                  DropdownMenuItem(value: 'citizen', child: Text('Citizen')),
-                  DropdownMenuItem(value: 'lawyer', child: Text('Lawyer')),
-                  DropdownMenuItem(value: 'student', child: Text('Student')),
-                ],
-                onChanged: (value) {},
               ),
 
               const SizedBox(height: 32),
 
               // Register Button
               Obx(
-                () => ElevatedButton(
+                () => _PrimaryButton(
                   onPressed: controller.isLoading.value
                       ? null
                       : controller.register,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryBlue,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: controller.isLoading.value
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Text(
-                          'Register',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                  isLoading: controller.isLoading.value,
+                  label: AppStrings.register,
                 ),
               ),
 
               const SizedBox(height: 24),
 
+              // Divider
+              Row(
+                children: [
+                  Expanded(child: Divider(color: AppColors.textTertiary)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      'OR',
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  Expanded(child: Divider(color: AppColors.textTertiary)),
+                ],
+              ),
+
+              const SizedBox(height: 24),
+
+              // Google Sign In
+              _SocialButton(
+                onPressed: controller.signInWithGoogle,
+                icon: 'https://www.google.com/favicon.ico',
+                label: AppStrings.continueWithGoogle,
+              ),
+
+              const SizedBox(height: 32),
+
               // Login Link
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Already have an account? '),
+                  Text(
+                    'Already have an account? ',
+                    style: TextStyle(color: AppColors.textSecondary),
+                  ),
                   TextButton(
-                    onPressed: () {
-                      Get.back();
-                    },
-                    child: const Text('Login'),
+                    onPressed: () => Get.back(),
+                    child: const Text(
+                      'Login',
+                      style: TextStyle(
+                        color: AppColors.primaryBlue,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ],
               ),
