@@ -1,0 +1,28 @@
+name: legal_helper
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.3.2
+  smooth_page_indicator: ^1.2.0
+  
+  
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+assets:
+ assets/EE8C3F5E-8B94-4851-BA9F-3BAF84EB6B98_1_105_c.jpeg
+ assets/lehalhelper.jpg
+   
+
+flutter:
+  uses-material-design: true
