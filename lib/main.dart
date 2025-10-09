@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/controllers/home_controller.dart';
-import 'features/home/views/home_page.dart';
+import 'routes/app_pages.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Storage Service
+  await Get.putAsync(() => StorageService().init());
+
   runApp(const LegalHelperApp());
 }
 
@@ -14,15 +19,13 @@ class LegalHelperApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'LegalHelper',
+      title: 'NyaySetu - LegalHelper',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      initialBinding: BindingsBuilder(() {
-        Get.put(HomeController());
-      }),
-      home: const HomePage(),
+      initialRoute: AppPages.INITIAL,
+      getPages: AppPages.routes,
     );
   }
 }
