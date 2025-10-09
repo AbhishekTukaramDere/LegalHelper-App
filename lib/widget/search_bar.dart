@@ -11,8 +11,8 @@ class SearchBar extends StatefulWidget {
 class _SearchBarState extends State<SearchBar> {
   @override
   Widget build(BuildContext context) {
-    double height = MediaQuery.of(context).size.height;
-    double Width = MediaQuery.of(context).size.width;
+    // double height = MediaQuery.of(context).size.height;
+    // double Width = MediaQuery.of(context).size.width;
 
     return Row(
       children: [
