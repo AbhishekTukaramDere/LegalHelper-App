@@ -9,74 +9,63 @@ class LanguageSelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(LanguageController());
-    
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 60),
-              const Text(
-                'Select Language',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Choose your preferred language',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.textSecondary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 60),
-              _LanguageCard(
-                title: 'English',
-                subtitle: 'English',
-                isSelected: controller.selectedLanguage.value == 'en',
-                onTap: () => controller.selectLanguage('en'),
-              ),
-              const SizedBox(height: 16),
-              _LanguageCard(
-                title: 'मराठी',
-                subtitle: 'Marathi',
-                isSelected: controller.selectedLanguage.value == 'mr',
-                onTap: () => controller.selectLanguage('mr'),
-              ),
-              const SizedBox(height: 40),
-              ElevatedButton(
-                onPressed: controller.saveLanguageAndProceed,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryBlue,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: const Text('Continue', style: TextStyle(fontSize: 16)),
-              ),
-            ],
-          ),
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            const SizedBox(height: 40),
+            Text('select_language'.tr,
+                style:
+                    const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Text('choose_language'.tr,
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary)),
+            const SizedBox(height: 32),
+            Obx(() => _LanguageOption(
+                  title: 'English',
+                  code: 'en',
+                  selected: controller.selectedLanguage.value == 'en',
+                  onTap: () => controller.selectLanguage('en'),
+                )),
+            const SizedBox(height: 16),
+            Obx(() => _LanguageOption(
+                  title: 'हिंदी',
+                  code: 'hi',
+                  selected: controller.selectedLanguage.value == 'hi',
+                  onTap: () => controller.selectLanguage('hi'),
+                )),
+            const SizedBox(height: 16),
+            Obx(() => _LanguageOption(
+                  title: 'मराठी',
+                  code: 'mr',
+                  selected: controller.selectedLanguage.value == 'mr',
+                  onTap: () => controller.selectLanguage('mr'),
+                )),
+            const SizedBox(height: 40),
+            ElevatedButton(
+              onPressed: controller.saveLanguageAndProceed,
+              child: Text('continue'.tr),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _LanguageCard extends StatelessWidget {
+class _LanguageOption extends StatelessWidget {
   final String title;
-  final String subtitle;
-  final bool isSelected;
+  final String code;
+  final bool selected;
   final VoidCallback onTap;
 
-  const _LanguageCard({
+  const _LanguageOption({
     required this.title,
-    required this.subtitle,
-    required this.isSelected,
+    required this.code,
+    required this.selected,
     required this.onTap,
   });
 
@@ -84,48 +73,26 @@ class _LanguageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryBlue : AppColors.cardLight,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected ? AppColors.primaryBlue : AppColors.borderColor,
-            width: 2,
-          ),
+          border:
+              Border.all(color: selected ? AppColors.primaryBlue : Colors.grey),
+          borderRadius: BorderRadius.circular(12),
+          color: selected ? AppColors.primaryBlue.withOpacity(0.1) : null,
         ),
+        padding: const EdgeInsets.all(16),
         child: Row(
           children: [
             Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-              color: isSelected ? AppColors.textWhite : AppColors.textSecondary,
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: isSelected ? AppColors.textWhite : AppColors.textPrimary,
-                    ),
-                  ),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: isSelected
-                          ? AppColors.textWhite.withValues(alpha: 0.8)
-                          : AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                selected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+                color: selected ? AppColors.primaryBlue : Colors.grey),
+            const SizedBox(width: 12),
+            Text(title,
+                style: TextStyle(
+                    fontSize: 18,
+                    color: selected ? AppColors.primaryBlue : Colors.black)),
           ],
         ),
       ),

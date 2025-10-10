@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:get/get.dart';
 import '../../../core/services/storage_service.dart';
 import '../../../routes/app_routes.dart';
@@ -13,18 +15,26 @@ class LanguageController extends GetxController {
     selectedLanguage.value = _storageService.selectedLanguage;
   }
 
-  void selectLanguage(String language) {
-    selectedLanguage.value = language;
+  void selectLanguage(String code) {
+    selectedLanguage.value = code;
   }
 
   Future<void> saveLanguageAndProceed() async {
     await _storageService.setLanguage(selectedLanguage.value);
+    await _storageService.setFirstLaunchComplete();
+    Get.updateLocale(_getLocale(selectedLanguage.value));
+    Get.offAllNamed(Routes.ROLE_SELECTION);
+  }
 
-    // Check if user is logged in
-    if (_storageService.isLoggedIn) {
-      Get.offAllNamed(Routes.HOME);
-    } else {
-      Get.offAllNamed(Routes.ROLE_SELECTION);
+  /// Translates language code to Locale.
+  Locale _getLocale(String code) {
+    switch (code) {
+      case 'hi':
+        return const Locale('hi', 'IN');
+      case 'mr':
+        return const Locale('mr', 'IN');
+      default:
+        return const Locale('en', 'US');
     }
   }
 }

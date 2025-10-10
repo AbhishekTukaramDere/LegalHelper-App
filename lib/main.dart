@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
 import 'routes/app_pages.dart';
 
+// ADD: AuthRepository global registration
+import 'data/repositories/auth_repository.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Initialize StorageService
   final storageService = await Get.putAsync(() => StorageService().init());
+
+  // Register AuthRepository globally so AuthController can find it
+  Get.put(AuthRepository());
 
   runApp(LegalHelperApp(
     isDarkMode: storageService.isDarkMode,
