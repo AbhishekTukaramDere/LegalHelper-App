@@ -1,69 +1,55 @@
+// lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+// Core
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
-import 'routes/app_pages.dart';
+import 'core/controllers/theme_controller.dart'; // Import the new controller
 
-// ADD: AuthRepository global registration
+// Data & Routes
 import 'data/repositories/auth_repository.dart';
+import 'routes/app_pages.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize StorageService
-  final storageService = await Get.putAsync(() => StorageService().init());
-
-  // Register AuthRepository globally so AuthController can find it
+  // --- Service Initialization ---
+  // Initialize critical services before the app starts
+  await Get.putAsync(() => StorageService().init());
   Get.put(AuthRepository());
+  Get.put(ThemeController()); // Initialize our new controller
 
-  runApp(LegalHelperApp(
-    isDarkMode: storageService.isDarkMode,
-    locale: storageService.selectedLanguage,
-  ));
+  runApp(const LegalHelperApp());
 }
 
 class LegalHelperApp extends StatelessWidget {
-  final bool isDarkMode;
-  final String locale;
-
-  const LegalHelperApp({
-    super.key,
-    required this.isDarkMode,
-    required this.locale,
-  });
+  const LegalHelperApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      title: 'NyaySetu - LegalHelper',
-      debugShowCheckedModeBanner: false,
+    // Access the controller
+    final themeController = Get.find<ThemeController>();
 
-      // Theme
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.system,
+    // Obx makes the widget rebuild automatically on changes
+    return Obx(() => GetMaterialApp(
+          title: 'NyaySetu - LegalHelper',
+          debugShowCheckedModeBanner: false,
 
-      // Translations
-      translations: AppTranslations(),
-      locale: _getLocale(locale),
-      fallbackLocale: const Locale('en', 'US'),
+          // --- Dynamic Theme ---
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: themeController.themeMode, // Use the reactive value
 
-      // Routes
-      initialRoute: AppPages.INITIAL,
-      getPages: AppPages.routes,
-    );
-  }
+          // --- Dynamic Translations ---
+          translations: AppTranslations(),
+          locale: themeController.locale, // Use the reactive value
+          fallbackLocale: const Locale('en', 'US'),
 
-  Locale _getLocale(String languageCode) {
-    switch (languageCode) {
-      case 'hi':
-        return const Locale('hi', 'IN');
-      case 'mr':
-        return const Locale('mr', 'IN');
-      default:
-        return const Locale('en', 'US');
-    }
+          // --- Routing ---
+          initialRoute: AppPages.INITIAL,
+          getPages: AppPages.routes,
+        ));
   }
 }

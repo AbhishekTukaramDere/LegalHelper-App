@@ -1,163 +1,84 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// class StorageService extends GetxService {
-//   late SharedPreferences _prefs;
-
-//   Future<StorageService> init() async {
-//     _prefs = await SharedPreferences.getInstance();
-//     return this;
-//   }
-
-//   // Check if first launch
-//   bool get isFirstLaunch => _prefs.getBool('is_first_launch') ?? true;
-
-//   Future<void> setFirstLaunchComplete() async {
-//     await _prefs.setBool('is_first_launch', false);
-//   }
-
-//   // Language
-//   String get selectedLanguage => _prefs.getString('selected_language') ?? 'en';
-
-//   Future<void> setLanguage(String language) async {
-//     await _prefs.setString('selected_language', language);
-//   }
-
-//   // Authentication
-//   bool get isLoggedIn => _prefs.getBool('is_logged_in') ?? false;
-
-//   Future<void> setLoggedIn(bool value) async {
-//     await _prefs.setBool('is_logged_in', value);
-//   }
-
-//   // User Role
-//   String get userRole => _prefs.getString('user_role') ?? 'citizen';
-
-//   Future<void> setUserRole(String role) async {
-//     await _prefs.setString('user_role', role);
-//   }
-
-//   // Clear all data on logout
-//   Future<void> clearAll() async {
-//     await _prefs.clear();
-//     // Keep first launch flag
-//     await _prefs.setBool('is_first_launch', false);
-//   }
-
-//   // Generic methods
-//   Future<bool> write(String key, dynamic value) async {
-//     if (value is String) {
-//       return await _prefs.setString(key, value);
-//     } else if (value is bool) {
-//       return await _prefs.setBool(key, value);
-//     } else if (value is int) {
-//       return await _prefs.setInt(key, value);
-//     } else if (value is double) {
-//       return await _prefs.setDouble(key, value);
-//     } else if (value is List<String>) {
-//       return await _prefs.setStringList(key, value);
-//     }
-//     return false;
-//   }
-
-//   T? read<T>(String key) {
-//     return _prefs.get(key) as T?;
-//   }
-
-//   Future<bool> remove(String key) async {
-//     return await _prefs.remove(key);
-//   }
-// }
-
 class StorageService extends GetxService {
-  late SharedPreferences _prefs;
+  late final SharedPreferences _prefs;
 
   Future<StorageService> init() async {
     _prefs = await SharedPreferences.getInstance();
     return this;
   }
 
-  // Check if first launch
+  // --- App Lifecycle ---
   bool get isFirstLaunch => _prefs.getBool('is_first_launch') ?? true;
+  Future<void> setFirstLaunchComplete() =>
+      _prefs.setBool('is_first_launch', false);
 
-  Future<void> setFirstLaunchComplete() async {
-    await _prefs.setBool('is_first_launch', false);
-  }
-
-  // Language
+  // --- Settings ---
   String get selectedLanguage => _prefs.getString('selected_language') ?? 'en';
+  Future<void> setLanguage(String language) =>
+      _prefs.setString('selected_language', language);
 
-  Future<void> setLanguage(String language) async {
-    await _prefs.setString('selected_language', language);
-  }
-
-  // Authentication
-  bool get isLoggedIn => _prefs.getBool('is_logged_in') ?? false;
-
-  Future<void> setLoggedIn(bool value) async {
-    await _prefs.setBool('is_logged_in', value);
-  }
-
-  // User Role
-  String get userRole => _prefs.getString('user_role') ?? 'citizen';
-
-  Future<void> setUserRole(String role) async {
-    await _prefs.setString('user_role', role);
-  }
-
-  // ✨ NEW: Theme Mode
   bool get isDarkMode => _prefs.getBool('dark_mode') ?? false;
+  Future<void> setDarkMode(bool value) => _prefs.setBool('dark_mode', value);
 
-  Future<void> setDarkMode(bool value) async {
-    await _prefs.setBool('dark_mode', value);
-  }
-
-  // ✨ NEW: Notifications
   bool get notificationsEnabled => _prefs.getBool('notifications') ?? true;
+  Future<void> setNotifications(bool value) =>
+      _prefs.setBool('notifications', value);
 
-  Future<void> setNotifications(bool value) async {
-    await _prefs.setBool('notifications', value);
-  }
-
-  // ✨ NEW: Biometric
   bool get biometricEnabled => _prefs.getBool('biometric') ?? false;
+  Future<void> setBiometric(bool value) => _prefs.setBool('biometric', value);
 
-  Future<void> setBiometric(bool value) async {
-    await _prefs.setBool('biometric', value);
-  }
+  // --- Authentication & User Data ---
+  bool get isLoggedIn => _prefs.getBool('is_logged_in') ?? false;
+  Future<void> setLoggedIn(bool value) => _prefs.setBool('is_logged_in', value);
 
-  // Clear all data on logout
-  Future<void> clearAll() async {
+  String get userRole => _prefs.getString('user_role') ?? 'citizen';
+  Future<void> setUserRole(String role) => _prefs.setString('user_role', role);
+
+  // --- Data Management ---
+  Future<void> clearAllOnLogout() async {
+    // Save the theme mode before clearing
+    final bool darkMode = isDarkMode;
+
     await _prefs.clear();
-    // Keep first launch flag
-    await _prefs.setBool('is_first_launch', false);
+
+    // Restore persistent settings after clearing
+    await setFirstLaunchComplete(); // It's not the first launch anymore
+    await setDarkMode(darkMode); // Persist the user's theme choice
   }
 
-  // Generic methods
-  Future<bool> write(String key, dynamic value) async {
-    if (value is String) {
-      return await _prefs.setString(key, value);
-    } else if (value is bool) {
-      return await _prefs.setBool(key, value);
-    } else if (value is int) {
-      return await _prefs.setInt(key, value);
-    } else if (value is double) {
-      return await _prefs.setDouble(key, value);
-    } else if (value is List<String>) {
-      return await _prefs.setStringList(key, value);
-    }
-    return false;
+  // --- Generic Methods (Use with caution) ---
+  Future<bool> write(String key, dynamic value) {
+    if (value is String) return _prefs.setString(key, value);
+    if (value is bool) return _prefs.setBool(key, value);
+    if (value is int) return _prefs.setInt(key, value);
+    if (value is double) return _prefs.setDouble(key, value);
+    if (value is List<String>) return _prefs.setStringList(key, value);
+    // Consider logging an error for unsupported types
+    return Future.value(false);
   }
 
   T? read<T>(String key) {
+    // This generic read is okay, but prefer the specific getters above
     return _prefs.get(key) as T?;
   }
 
-  Future<bool> remove(String key) async {
-    return await _prefs.remove(key);
+  Future<bool> remove(String key) => _prefs.remove(key);
+
+  Future<void> saveString(String key, String value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, value);
+  }
+
+  Future<String?> getString(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(key);
+  }
+
+  // Add this method:
+  Future<void> clearAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
   }
 }
-
-  Future<void> setUserRole(String role) async {
-    await _box.write('user_role', role);
-  }

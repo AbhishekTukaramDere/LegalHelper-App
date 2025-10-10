@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_colors.dart';
+
 import '../controllers/calendar_controller.dart';
 
 class CalendarScreen extends GetView<CalendarController> {

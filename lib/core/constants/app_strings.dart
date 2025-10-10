@@ -62,6 +62,7 @@ class AppStrings {
 
   static const String AISupport = 'AI Support'; // ✨ ADD THIS
   static const String support = 'Support'; // ✨ ADD THIS
+  static const String summaries = 'Summaries';
 
   // Features
 
