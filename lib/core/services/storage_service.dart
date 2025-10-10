@@ -157,3 +157,7 @@ class StorageService extends GetxService {
     return await _prefs.remove(key);
   }
 }
+
+  Future<void> setUserRole(String role) async {
+    await _box.write('user_role', role);
+  }
