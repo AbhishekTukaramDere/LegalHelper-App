@@ -6,11 +6,13 @@ import '../widgets/message_bubble.dart';
 import '../widgets/chat_input.dart';
 import '../widgets/language_toggle.dart';
 
-class AIChatScreen extends GetView<AIChatController> {
+class AIChatScreen extends StatelessWidget {
   const AIChatScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(AIChatController()); // Add this line
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(

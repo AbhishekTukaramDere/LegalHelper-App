@@ -66,16 +66,16 @@ class AppPages {
     GetPage(
       name: Routes.REGISTER,
       page: () => const RegisterScreen(),
-      binding: BindingsBuilder(() => Get.lazyPut(() => AuthController())),
+      binding: BindingsBuilder(() => Get.put(AuthController())),
     ),
     GetPage(
       name: Routes.HOME,
       page: () => const HomeWrapper(),
-      bindings: [
-        BindingsBuilder(() => Get.put(CitizenHomeController())),
-        BindingsBuilder(() => Get.put(LawyerHomeController())),
-        BindingsBuilder(() => Get.put(StudentHomeController())),
-      ],
+      binding: BindingsBuilder(() {
+        Get.put(CitizenHomeController());
+        Get.put(LawyerHomeController());
+        Get.put(StudentHomeController());
+      }),
     ),
     GetPage(
       name: Routes.AI_CHAT,

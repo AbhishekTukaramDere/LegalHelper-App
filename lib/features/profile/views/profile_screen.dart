@@ -6,7 +6,7 @@ import '../../../routes/app_routes.dart';
 import '../widgets/profile_info_tile.dart';
 
 class ProfileScreen extends GetView<ProfileController> {
-  const ProfileScreen({Key? key}) : super(key: key);
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,6 @@ class ProfileScreen extends GetView<ProfileController> {
           return SingleChildScrollView(
             child: Column(
               children: [
-                // Header with gradient
                 Container(
                   decoration: const BoxDecoration(
                     gradient: AppColors.primaryGradient,
@@ -59,9 +58,8 @@ class ProfileScreen extends GetView<ProfileController> {
                           ],
                         ),
                       ),
-
-                      // Profile Avatar
-                      CircleAvatar(
+                      
+                      const CircleAvatar(
                         radius: 50,
                         backgroundColor: AppColors.textWhite,
                         child: Icon(
@@ -70,133 +68,125 @@ class ProfileScreen extends GetView<ProfileController> {
                           color: AppColors.primaryBlue,
                         ),
                       ),
-
+                      
                       const SizedBox(height: 16),
-
-                      Text(
-                        controller.user.value?.displayName ?? 'User',
+                      
+                      Obx(() => Text(
+                        controller.userName.value,
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textWhite,
                         ),
-                      ),
-
+                      )),
+                      
                       const SizedBox(height: 8),
-
-                      Text(
-                        controller.user.value?.email ?? '',
+                      
+                      Obx(() => Text(
+                        controller.userEmail.value,
                         style: TextStyle(
                           fontSize: 14,
-                          color: AppColors.textWhite.withOpacity(0.9),
+                          color: AppColors.textWhite.withValues(alpha: 0.9),
                         ),
-                      ),
-
+                      )),
+                      
                       const SizedBox(height: 24),
-
-                      Container(
+                      
+                      Obx(() => Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.textWhite.withOpacity(0.2),
+                          color: AppColors.textWhite.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          controller.user.value?.role.displayName ?? 'Citizen',
+                          controller.userRole.value,
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: AppColors.textWhite,
                           ),
                         ),
-                      ),
-
+                      )),
+                      
                       const SizedBox(height: 32),
                     ],
                   ),
                 ),
-
-                // Profile Information
+                
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'Account Information',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
                         ),
                       ),
-
+                      
                       const SizedBox(height: 16),
-
-                      ProfileInfoTile(
+                      
+                      Obx(() => ProfileInfoTile(
                         icon: Icons.email,
                         title: 'Email',
-                        subtitle: controller.user.value?.email ?? '',
-                      ),
-
+                        subtitle: controller.userEmail.value,
+                      )),
+                      
                       ProfileInfoTile(
                         icon: Icons.phone,
                         title: 'Phone',
-                        subtitle:
-                            controller.user.value?.phoneNumber ?? 'Not added',
+                        subtitle: 'Not added',
                       ),
-
+                      
                       ProfileInfoTile(
                         icon: Icons.language,
                         title: 'Language',
-                        subtitle:
-                            controller.user.value?.selectedLanguage == 'en'
-                                ? 'English'
-                                : 'Marathi',
+                        subtitle: 'English',
                       ),
-
+                      
                       const SizedBox(height: 32),
-
-                      Text(
+                      
+                      const Text(
                         'Quick Actions',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
                         ),
                       ),
-
+                      
                       const SizedBox(height: 16),
-
+                      
                       _ActionTile(
                         icon: Icons.bookmark,
                         title: 'Saved Items',
                         onTap: () {},
                       ),
-
+                      
                       _ActionTile(
                         icon: Icons.history,
                         title: 'History',
                         onTap: () {},
                       ),
-
+                      
                       _ActionTile(
                         icon: Icons.settings,
                         title: 'Settings',
                         onTap: () => Get.toNamed(Routes.SETTINGS),
                       ),
-
+                      
                       _ActionTile(
                         icon: Icons.help_outline,
                         title: 'Help & Support',
                         onTap: () {},
                       ),
-
+                      
                       const SizedBox(height: 16),
-
-                      // Logout Button
+                      
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton(
@@ -225,7 +215,7 @@ class ProfileScreen extends GetView<ProfileController> {
                           ),
                         ),
                       ),
-
+                      
                       const SizedBox(height: 32),
                     ],
                   ),
@@ -262,7 +252,7 @@ class _ActionTile extends StatelessWidget {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppColors.primaryBlue.withOpacity(0.1),
+            color: AppColors.primaryBlue.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, color: AppColors.primaryBlue),

@@ -1,27 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
 import 'core/services/storage_service.dart';
 import 'core/theme/app_theme.dart';
+import 'core/translations/app_translations.dart';
 import 'routes/app_pages.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  // Initialize Services
   final storageService = await Get.putAsync(() => StorageService().init());
 
-  runApp(LegalHelperApp(isDarkMode: storageService.isDarkMode));
+  runApp(LegalHelperApp(
+    isDarkMode: storageService.isDarkMode,
+    locale: storageService.selectedLanguage,
+  ));
 }
 
 class LegalHelperApp extends StatelessWidget {
   final bool isDarkMode;
+  final String locale;
 
-  const LegalHelperApp({Key? key, required this.isDarkMode}) : super(key: key);
+  const LegalHelperApp({
+    super.key,
+    required this.isDarkMode,
+    required this.locale,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +32,30 @@ class LegalHelperApp extends StatelessWidget {
       title: 'NyaySetu - LegalHelper',
       debugShowCheckedModeBanner: false,
 
-      // ✨ Theme Configuration
+      // Theme
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.system,
+
+      // Translations
+      translations: AppTranslations(),
+      locale: _getLocale(locale),
+      fallbackLocale: const Locale('en', 'US'),
 
       // Routes
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,
     );
+  }
+
+  Locale _getLocale(String languageCode) {
+    switch (languageCode) {
+      case 'hi':
+        return const Locale('hi', 'IN');
+      case 'mr':
+        return const Locale('mr', 'IN');
+      default:
+        return const Locale('en', 'US');
+    }
   }
 }

@@ -1,114 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
 import '../controllers/language_controller.dart';
-import '../../../routes/app_routes.dart';
 
-class LanguageSelectionScreen extends GetView<LanguageController> {
-  const LanguageSelectionScreen({Key? key}) : super(key: key);
+class LanguageSelectionScreen extends StatelessWidget {
+  const LanguageSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(LanguageController());
+    
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              children: [
-                const Spacer(),
-
-                // Logo/Icon
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: AppColors.textWhite.withOpacity(0.2),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.language,
-                    size: 80,
-                    color: AppColors.textWhite,
-                  ),
+      backgroundColor: AppColors.backgroundLight,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 60),
+              const Text(
+                'Select Language',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
                 ),
-
-                const SizedBox(height: 40),
-
-                // Title
-                const Text(
-                  AppStrings.appName,
-                  style: TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textWhite,
-                  ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Choose your preferred language',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: AppColors.textSecondary,
                 ),
-
-                const SizedBox(height: 8),
-
-                Text(
-                  AppStrings.tagline,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: AppColors.textWhite.withOpacity(0.9),
-                  ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 60),
+              _LanguageCard(
+                title: 'English',
+                subtitle: 'English',
+                isSelected: controller.selectedLanguage.value == 'en',
+                onTap: () => controller.selectLanguage('en'),
+              ),
+              const SizedBox(height: 16),
+              _LanguageCard(
+                title: 'मराठी',
+                subtitle: 'Marathi',
+                isSelected: controller.selectedLanguage.value == 'mr',
+                onTap: () => controller.selectLanguage('mr'),
+              ),
+              const SizedBox(height: 40),
+              ElevatedButton(
+                onPressed: controller.saveLanguageAndProceed,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryBlue,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-
-                const SizedBox(height: 60),
-
-                // Language Options
-                Obx(
-                  () => Column(
-                    children: [
-                      _LanguageButton(
-                        label: AppStrings.english,
-                        nativeLabel: 'English',
-                        isSelected: controller.selectedLanguage.value == 'en',
-                        onTap: () => controller.selectLanguage('en'),
-                      ),
-                      const SizedBox(height: 16),
-                      _LanguageButton(
-                        label: AppStrings.marathi,
-                        nativeLabel: 'मराठी',
-                        isSelected: controller.selectedLanguage.value == 'mr',
-                        onTap: () => controller.selectLanguage('mr'),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 40),
-
-                // Get Started Button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      controller.saveLanguageAndProceed();
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.textWhite,
-                      foregroundColor: AppColors.primaryBlue,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text(
-                      AppStrings.getStarted,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-
-                const Spacer(),
-              ],
-            ),
+                child: const Text('Continue', style: TextStyle(fontSize: 16)),
+              ),
+            ],
           ),
         ),
       ),
@@ -116,15 +67,15 @@ class LanguageSelectionScreen extends GetView<LanguageController> {
   }
 }
 
-class _LanguageButton extends StatelessWidget {
-  final String label;
-  final String nativeLabel;
+class _LanguageCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const _LanguageButton({
-    required this.label,
-    required this.nativeLabel,
+  const _LanguageCard({
+    required this.title,
+    required this.subtitle,
     required this.isSelected,
     required this.onTap,
   });
@@ -133,38 +84,22 @@ class _LanguageButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.textWhite
-              : AppColors.textWhite.withOpacity(0.2),
-          borderRadius: BorderRadius.circular(12),
+          color: isSelected ? AppColors.primaryBlue : AppColors.cardLight,
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected
-                ? AppColors.textWhite
-                : AppColors.textWhite.withOpacity(0.3),
+            color: isSelected ? AppColors.primaryBlue : AppColors.borderColor,
             width: 2,
           ),
         ),
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.primaryBlue
-                    : AppColors.textWhite.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                Icons.language,
-                color: isSelected
-                    ? AppColors.textWhite
-                    : AppColors.textWhite.withOpacity(0.7),
-                size: 24,
-              ),
+            Icon(
+              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+              color: isSelected ? AppColors.textWhite : AppColors.textSecondary,
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -172,33 +107,25 @@ class _LanguageButton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    label,
+                    title,
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: isSelected
-                          ? AppColors.primaryBlue
-                          : AppColors.textWhite,
+                      fontWeight: FontWeight.bold,
+                      color: isSelected ? AppColors.textWhite : AppColors.textPrimary,
                     ),
                   ),
                   Text(
-                    nativeLabel,
+                    subtitle,
                     style: TextStyle(
                       fontSize: 14,
                       color: isSelected
-                          ? AppColors.primaryBlue.withOpacity(0.7)
-                          : AppColors.textWhite.withOpacity(0.7),
+                          ? AppColors.textWhite.withValues(alpha: 0.8)
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],
               ),
             ),
-            if (isSelected)
-              const Icon(
-                Icons.check_circle,
-                color: AppColors.primaryBlue,
-                size: 28,
-              ),
           ],
         ),
       ),

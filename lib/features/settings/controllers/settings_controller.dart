@@ -26,8 +26,11 @@ class SettingsController extends GetxController {
     isDarkMode.value = value;
     await _storageService.setDarkMode(value);
 
-    // Change theme immediately
+    // Change theme immediately and force rebuild
     Get.changeThemeMode(value ? ThemeMode.dark : ThemeMode.light);
+
+    // Force complete UI rebuild
+    Get.forceAppUpdate();
 
     Get.snackbar(
       'Theme Changed',
@@ -116,7 +119,10 @@ class _LanguageTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(title, style: TextStyle(color: AppColors.textPrimary)),
+      title: Text(
+        title,
+        style: TextStyle(color: AppColors.textPrimary),
+      ),
       leading: Icon(Icons.language, color: AppColors.primaryBlue),
       onTap: onTap,
     );

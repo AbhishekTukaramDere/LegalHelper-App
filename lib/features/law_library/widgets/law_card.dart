@@ -6,7 +6,10 @@ import '../../../data/models/case_model.dart';
 class LawCard extends StatelessWidget {
   final CaseModel caseModel;
 
-  const LawCard({Key? key, required this.caseModel}) : super(key: key);
+  const LawCard({
+    Key? key,
+    required this.caseModel,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +20,7 @@ class LawCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             spreadRadius: 1,
           ),
@@ -39,9 +42,7 @@ class LawCard extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: _getCategoryColor(
-                        caseModel.category,
-                      ).withOpacity(0.1),
+                      color: _getCategoryColor(caseModel.category).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../data/models/case_model.dart';
+import '../../../data/models/case_model.dart'; // ✨ ADD THIS LINE
 
 class LawLibraryController extends GetxController {
   final searchController = TextEditingController();

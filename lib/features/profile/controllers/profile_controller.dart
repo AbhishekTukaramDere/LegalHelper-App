@@ -1,14 +1,14 @@
 import 'package:get/get.dart';
 import '../../../core/services/storage_service.dart';
-import '../../../data/repositories/auth_repository.dart';
 import '../../../routes/app_routes.dart';
-import '../../../data/models/user_model.dart';
+import '../../../core/constants/app_colors.dart';
 
 class ProfileController extends GetxController {
   final StorageService _storageService = Get.find<StorageService>();
-  final AuthRepository _authRepository = Get.find<AuthRepository>();
-
-  final user = Rxn<UserModel>();
+  
+  final userName = 'User'.obs;
+  final userEmail = 'user@example.com'.obs;
+  final userRole = 'Citizen'.obs;
   final isLoading = false.obs;
 
   @override
@@ -20,8 +20,13 @@ class ProfileController extends GetxController {
   Future<void> loadUserProfile() async {
     isLoading.value = true;
     try {
-      final currentUser = await _authRepository.getCurrentUser();
-      user.value = currentUser;
+      final name = _storageService.read<String>('user_name');
+      final email = _storageService.read<String>('user_email');
+      final role = _storageService.userRole;
+      
+      if (name != null) userName.value = name;
+      if (email != null) userEmail.value = email;
+      userRole.value = role;
     } catch (e) {
       Get.snackbar('Error', 'Failed to load profile');
     } finally {
@@ -37,7 +42,7 @@ class ProfileController extends GetxController {
       textCancel: 'No',
       confirmTextColor: AppColors.textWhite,
       onConfirm: () async {
-        await _authRepository.signOut();
+        await _storageService.clearAll();
         Get.back();
         Get.offAllNamed(Routes.LOGIN);
       },
