@@ -56,7 +56,7 @@ class LawCard extends StatelessWidget {
                   const Spacer(),
                   IconButton(
                     onPressed: () {},
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.bookmark_outline,
                       color: AppColors.textSecondary,
                     ),
@@ -66,7 +66,7 @@ class LawCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 caseModel.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textPrimary,
@@ -75,7 +75,7 @@ class LawCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 caseModel.description,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   color: AppColors.textSecondary,
                 ),
@@ -93,7 +93,7 @@ class LawCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     caseModel.court,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textTertiary,
                     ),
@@ -107,7 +107,7 @@ class LawCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     DateFormat('MMM d, yyyy').format(caseModel.date),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textTertiary,
                     ),
@@ -131,7 +131,7 @@ class LawCard extends StatelessWidget {
                       ),
                       child: Text(
                         tag,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
                           color: AppColors.textSecondary,
                         ),

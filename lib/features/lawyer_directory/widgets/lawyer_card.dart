@@ -42,7 +42,7 @@ class LawyerCard extends StatelessWidget {
                 children: [
                   Text(
                     lawyer.name,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -68,7 +68,7 @@ class LawyerCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         lawyer.city,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textTertiary,
                         ),
@@ -77,12 +77,12 @@ class LawyerCard extends StatelessWidget {
                       Icon(
                         Icons.work_outline,
                         size: 14,
-                        color: AppColors.textTertiary,
+                        color: AppColors.textTertiary, // Fix: Added const
                       ),
                       const SizedBox(width: 4),
                       Text(
                         '${lawyer.experience} years',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textTertiary,
                         ),
@@ -96,7 +96,7 @@ class LawyerCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         '${lawyer.rating}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
@@ -105,7 +105,7 @@ class LawyerCard extends StatelessWidget {
                       const SizedBox(width: 12),
                       Text(
                         '${lawyer.cases} cases',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textTertiary,
                         ),

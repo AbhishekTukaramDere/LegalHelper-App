@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:legal_helper/core/constants/app_colors.dart';
 import '../../../core/services/storage_service.dart';
-// import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/auth_repository.dart';
+import '../../../data/models/role_enum.dart';
 import '../../../routes/app_routes.dart';
-// import '../../../data/models/role_enum.dart';
+import '../../../core/constants/app_colors.dart';
 
 class AuthController extends GetxController {
   final StorageService _storageService = Get.find<StorageService>();
   final AuthRepository _authRepository = Get.find<AuthRepository>();
 
-  // Text Controllers
+  // Text Controllers - ADD THIS
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
-  final nameController = TextEditingController();
+  final nameController = TextEditingController(); // ✨ Add this line
   final confirmPasswordController = TextEditingController();
 
   // Observable variables
@@ -171,7 +171,7 @@ class AuthController extends GetxController {
   void onClose() {
     emailController.dispose();
     passwordController.dispose();
-    nameController.dispose();
+    nameController.dispose(); // ✨ Add this line
     confirmPasswordController.dispose();
     super.onClose();
   }

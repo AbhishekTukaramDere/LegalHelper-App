@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:legal_helper/core/constants/app_colors.dart';
 
 class InternshipsController extends GetxController {
   final searchController = TextEditingController();
@@ -84,19 +85,19 @@ class InternshipsController extends GetxController {
       filteredInternships.value = selectedFilter.value == 'All'
           ? internships
           : internships
-                .where(
-                  (i) =>
-                      i['type'] == selectedFilter.value ||
-                      i['location'] == selectedFilter.value,
-                )
-                .toList();
+              .where(
+                (i) =>
+                    i['type'] == selectedFilter.value ||
+                    i['location'] == selectedFilter.value,
+              )
+              .toList();
       return;
     }
 
     filteredInternships.value = internships.where((i) {
       return i['title'].toString().toLowerCase().contains(
-            query.toLowerCase(),
-          ) ||
+                query.toLowerCase(),
+              ) ||
           i['company'].toString().toLowerCase().contains(query.toLowerCase()) ||
           i['location'].toString().toLowerCase().contains(query.toLowerCase());
     }).toList();

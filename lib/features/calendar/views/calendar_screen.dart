@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_colors.dart';
 import '../controllers/calendar_controller.dart';
 
 class CalendarScreen extends GetView<CalendarController> {
@@ -31,7 +32,7 @@ class CalendarScreen extends GetView<CalendarController> {
                     DateFormat(
                       'EEEE, MMMM d, yyyy',
                     ).format(controller.selectedDate.value),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -57,7 +58,6 @@ class CalendarScreen extends GetView<CalendarController> {
               ),
             ),
           ),
-
           Expanded(
             child: Obx(() {
               if (controller.appointments.isEmpty) {
@@ -134,7 +134,7 @@ class _AppointmentCard extends StatelessWidget {
                 children: [
                   Text(
                     appointment['client'],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -143,7 +143,7 @@ class _AppointmentCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     appointment['type'],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,
                     ),

@@ -1,0 +1,1215 @@
+Compiling lib/main.dart for the Web...                          
+Target dart2js failed: ProcessException: Process exited abnormally with exit code 1:
+lib/features/profile/controllers/profile_controller.dart:3:8:
+Error: Error when reading 'lib/data/repositories/auth_repository.dart': Error reading 'lib/data/repositories/auth_repository.dart'  (No such file or directory)
+import '../../../data/repositories/auth_repository.dart';
+       ^
+lib/features/role_selection/views/role_selection_screen.dart:118:9:
+Error: Type 'UserRole' not found.
+  final UserRole role;
+        ^^^^^^^^
+lib/features/role_selection/controllers/role_selection_controller.dart:11:19:
+Error: Type 'UserRole' not found.
+  void selectRole(UserRole role) {
+                  ^^^^^^^^
+lib/features/authentication/controllers/auth_controller.dart:11:9:
+Error: Type 'AuthRepository' not found.
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+        ^^^^^^^^^^^^^^
+lib/features/profile/controllers/profile_controller.dart:9:9:
+Error: Type 'AuthRepository' not found.
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+        ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:26:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> applyActionCode(AuthJsImpl auth, String oobCode);
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:38:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<ActionCodeInfo> checkActionCode(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:42:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> confirmPasswordReset(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:55:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> setPersistence(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:59:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> createUserWithEmailAndPassword(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:70:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> deleteUser(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:75:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<List> fetchSignInMethodsForEmail(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:82:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl?> getRedirectResult(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:87:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> sendSignInLinkToEmail(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:94:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> sendPasswordResetEmail(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:101:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> signInWithCredential(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:107:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> signInAnonymously(AuthJsImpl auth);
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:110:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> signInWithCustomToken(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:116:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> signInWithEmailAndPassword(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:123:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> signInWithEmailLink(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:130:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<ConfirmationResultJsImpl> signInWithPhoneNumber(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:137:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> signInWithPopup(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:143:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> signInWithRedirect(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:149:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<String> verifyPasswordResetCode(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:155:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> linkWithCredential(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:161:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<ConfirmationResultJsImpl> linkWithPhoneNumber(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:168:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> linkWithPopup(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:174:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> linkWithRedirect(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:180:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> reauthenticateWithCredential(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:186:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<ConfirmationResultJsImpl> reauthenticateWithPhoneNumber(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:193:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserCredentialJsImpl> reauthenticateWithPopup(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:199:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> reauthenticateWithRedirect(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:205:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> sendEmailVerification([
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:211:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> verifyBeforeUpdateEmail(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:218:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<UserJsImpl> unlink(UserJsImpl user, String providerId);
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:221:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> updateEmail(UserJsImpl user, String newEmail);
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:224:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> updatePassword(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:230:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> updatePhoneNumber(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:236:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<void> updateProfile(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:276:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<void> signOut();
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:311:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<void> delete();
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:312:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<String> getIdToken([bool? opt_forceRefresh]);
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:313:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<IdTokenResultImpl> getIdTokenResult(
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:315:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<void> reload();
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:468:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<String> verifyPhoneNumber(
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:489:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<String> verify();
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:500:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<num> render();
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:506:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<UserCredentialJsImpl> confirm(String verificationCode);
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:705:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<void> enroll(
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:707:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<MultiFactorSessionJsImpl> getSession();
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:708:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<void> unenroll(
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:735:12:
+Error: Type 'PromiseJsImpl' not found.
+  external PromiseJsImpl<UserCredentialJsImpl> resolveSignIn(
+           ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth_interop.dart:790:19:
+Error: Type 'PromiseJsImpl' not found.
+  external static PromiseJsImpl<TotpSecretJsImpl> generateSecret(
+                  ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging_interop.dart:18:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<bool> deleteToken(MessagingJsImpl messaging);
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging_interop.dart:21:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<String> getToken(
+         ^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging_interop.dart:25:10:
+Error: Type 'PromiseJsImpl' not found.
+external PromiseJsImpl<bool> isSupported();
+         ^^^^^^^^^^^^^
+lib/features/role_selection/controllers/role_selection_controller.dart:9:27:
+Error: 'UserRole' isn't a type.
+  final selectedRole = Rx<UserRole>(UserRole.citizen);
+                          ^^^^^^^^
+lib/features/role_selection/controllers/role_selection_controller.dart:9:37:
+Error: Undefined name 'UserRole'.
+  final selectedRole = Rx<UserRole>(UserRole.citizen);
+                                    ^^^^^^^^
+lib/features/law_library/controllers/law_library_controller.dart:5:28:
+Error: Method not found: 'TextEditingController'.
+  final searchController = TextEditingController();
+                           ^^^^^^^^^^^^^^^^^^^^^
+lib/features/profile/controllers/profile_controller.dart:11:20:
+Error: 'UserModel' isn't a type.
+  final user = Rxn<UserModel>();
+                   ^^^^^^^^^
+lib/main.dart:13:41:
+Error: Undefined name 'DefaultFirebaseOptions'.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+lib/features/splash/views/splash_screen.dart:33:46:
+Error: Member not found: 'white24'.
+                            color: AppColors.white24,
+                                             ^^^^^^^
+lib/features/splash/views/splash_screen.dart:57:34:
+Error: Member not found: 'white'.
+                color: AppColors.white,
+                                 ^^^^^
+lib/features/splash/views/splash_screen.dart:66:63:
+Error: Member not found: 'white70'.
+              style: TextStyle(fontSize: 16, color: AppColors.white70),
+                                                              ^^^^^^^
+lib/features/splash/views/splash_screen.dart:113:30:
+Error: Member not found: 'white24'.
+            color: AppColors.white24,
+                             ^^^^^^^
+lib/features/splash/views/splash_screen.dart:121:34:
+Error: Member not found: 'lightBlueAccent'.
+                color: AppColors.lightBlueAccent,
+                                 ^^^^^^^^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:52:33:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                          role: UserRole.citizen,
+                                ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:56:64:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                              controller.selectedRole.value == UserRole.citizen,
+                                                               ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:57:62:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                          onTap: () => controller.selectRole(UserRole.citizen),
+                                                             ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:61:33:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                          role: UserRole.lawyer,
+                                ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:65:64:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                              controller.selectedRole.value == UserRole.lawyer,
+                                                               ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:66:62:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                          onTap: () => controller.selectRole(UserRole.lawyer),
+                                                             ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:70:33:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                          role: UserRole.student,
+                                ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:74:64:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                              controller.selectedRole.value == UserRole.student,
+                                                               ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:75:62:
+Error: The getter 'UserRole' isn't defined for the class 'RoleSelectionScreen'.
+ - 'RoleSelectionScreen' is from 'package:legal_helper/features/role_selection/views/role_selection_screen.dart' ('lib/features/role_selection/views/role_selection_screen.dart').
+                          onTap: () => controller.selectRole(UserRole.student),
+                                                             ^^^^^^^^
+lib/features/role_selection/views/role_selection_screen.dart:118:9:
+Error: 'UserRole' isn't a type.
+  final UserRole role;
+        ^^^^^^^^
+lib/features/role_selection/controllers/role_selection_controller.dart:11:19:
+Error: 'UserRole' isn't a type.
+  void selectRole(UserRole role) {
+                  ^^^^^^^^
+lib/features/authentication/views/register_screen.dart:49:15:
+Error: The method '_CustomTextField' isn't defined for the class 'RegisterScreen'.
+ - 'RegisterScreen' is from 'package:legal_helper/features/authentication/views/register_screen.dart' ('lib/features/authentication/views/register_screen.dart').
+              _CustomTextField(
+              ^^^^^^^^^^^^^^^^
+lib/features/authentication/views/register_screen.dart:59:15:
+Error: The method '_CustomTextField' isn't defined for the class 'RegisterScreen'.
+ - 'RegisterScreen' is from 'package:legal_helper/features/authentication/views/register_screen.dart' ('lib/features/authentication/views/register_screen.dart').
+              _CustomTextField(
+              ^^^^^^^^^^^^^^^^
+lib/features/authentication/views/register_screen.dart:71:23:
+Error: The method '_CustomTextField' isn't defined for the class 'RegisterScreen'.
+ - 'RegisterScreen' is from 'package:legal_helper/features/authentication/views/register_screen.dart' ('lib/features/authentication/views/register_screen.dart').
+                () => _CustomTextField(
+                      ^^^^^^^^^^^^^^^^
+lib/features/authentication/views/register_screen.dart:93:23:
+Error: The method '_CustomTextField' isn't defined for the class 'RegisterScreen'.
+ - 'RegisterScreen' is from 'package:legal_helper/features/authentication/views/register_screen.dart' ('lib/features/authentication/views/register_screen.dart').
+                () => _CustomTextField(
+                      ^^^^^^^^^^^^^^^^
+lib/features/authentication/views/register_screen.dart:115:23:
+Error: The method '_PrimaryButton' isn't defined for the class 'RegisterScreen'.
+ - 'RegisterScreen' is from 'package:legal_helper/features/authentication/views/register_screen.dart' ('lib/features/authentication/views/register_screen.dart').
+                () => _PrimaryButton(
+                      ^^^^^^^^^^^^^^
+lib/features/authentication/views/register_screen.dart:147:15:
+Error: The method '_SocialButton' isn't defined for the class 'RegisterScreen'.
+ - 'RegisterScreen' is from 'package:legal_helper/features/authentication/views/register_screen.dart' ('lib/features/authentication/views/register_screen.dart').
+              _SocialButton(
+              ^^^^^^^^^^^^^
+lib/features/authentication/controllers/auth_controller.dart:11:9:
+Error: 'AuthRepository' isn't a type.
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+        ^^^^^^^^^^^^^^
+lib/features/authentication/controllers/auth_controller.dart:11:51:
+Error: 'AuthRepository' isn't a type.
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+                                                  ^^^^^^^^^^^^^^
+lib/features/authentication/controllers/auth_controller.dart:75:20:
+Error: The getter 'UserRole' isn't defined for the class 'AuthController'.
+ - 'AuthController' is from 'package:legal_helper/features/authentication/controllers/auth_controller.dart' ('lib/features/authentication/controllers/auth_controller.dart').
+      final role = UserRole.values.firstWhere(
+                   ^^^^^^^^
+lib/features/authentication/controllers/auth_controller.dart:77:23:
+Error: The getter 'UserRole' isn't defined for the class 'AuthController'.
+ - 'AuthController' is from 'package:legal_helper/features/authentication/controllers/auth_controller.dart' ('lib/features/authentication/controllers/auth_controller.dart').
+        orElse: () => UserRole.citizen,
+                      ^^^^^^^^
+lib/features/home/views/home_wrapper.dart:23:12:
+Error: Undefined name 'UserRole'.
+      case UserRole.lawyer:
+           ^^^^^^^^
+lib/features/home/views/home_wrapper.dart:25:12:
+Error: Undefined name 'UserRole'.
+      case UserRole.student:
+           ^^^^^^^^
+lib/features/home/views/home_wrapper.dart:27:12:
+Error: Undefined name 'UserRole'.
+      case UserRole.citizen:
+           ^^^^^^^^
+lib/features/home/views/home_wrapper.dart:17:18:
+Error: The getter 'UserRole' isn't defined for the class 'HomeWrapper'.
+ - 'HomeWrapper' is from 'package:legal_helper/features/home/views/home_wrapper.dart' ('lib/features/home/views/home_wrapper.dart').
+    final role = UserRole.values.firstWhere(
+                 ^^^^^^^^
+lib/features/home/views/home_wrapper.dart:19:21:
+Error: The getter 'UserRole' isn't defined for the class 'HomeWrapper'.
+ - 'HomeWrapper' is from 'package:legal_helper/features/home/views/home_wrapper.dart' ('lib/features/home/views/home_wrapper.dart').
+      orElse: () => UserRole.citizen,
+                    ^^^^^^^^
+lib/features/internships/views/internships_screen.dart:90:26:
+Error: The method 'InternshipCard' isn't defined for the class 'InternshipsScreen'.
+ - 'InternshipsScreen' is from 'package:legal_helper/features/internships/views/internships_screen.dart' ('lib/features/internships/views/internships_screen.dart').
+                  return InternshipCard(
+                         ^^^^^^^^^^^^^^
+lib/features/internships/controllers/internships_controller.dart:110:24:
+Error: The getter 'AppColors' isn't defined for the class 'InternshipsController'.
+ - 'InternshipsController' is from 'package:legal_helper/features/internships/controllers/internships_controller.dart' ('lib/features/internships/controllers/internships_controller.dart').
+      backgroundColor: AppColors.success,
+                       ^^^^^^^^^
+lib/features/internships/controllers/internships_controller.dart:111:18:
+Error: The getter 'AppColors' isn't defined for the class 'InternshipsController'.
+ - 'InternshipsController' is from 'package:legal_helper/features/internships/controllers/internships_controller.dart' ('lib/features/internships/controllers/internships_controller.dart').
+      colorText: AppColors.textWhite,
+                 ^^^^^^^^^
+lib/features/profile/controllers/profile_controller.dart:9:9:
+Error: 'AuthRepository' isn't a type.
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+        ^^^^^^^^^^^^^^
+lib/features/profile/controllers/profile_controller.dart:9:51:
+Error: 'AuthRepository' isn't a type.
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+                                                  ^^^^^^^^^^^^^^
+lib/features/profile/controllers/profile_controller.dart:38:25:
+Error: The getter 'AppColors' isn't defined for the class 'ProfileController'.
+ - 'ProfileController' is from 'package:legal_helper/features/profile/controllers/profile_controller.dart' ('lib/features/profile/controllers/profile_controller.dart').
+      confirmTextColor: AppColors.textWhite,
+                        ^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/utils/utils.dart:11:23:
+Error: Method not found: 'dartify'.
+  return core_interop.dartify(jsObject);
+                      ^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/utils/utils.dart:19:23:
+Error: Method not found: 'jsify'.
+  return core_interop.jsify(dartObject, customJsify);
+                      ^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:116:28:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future<void> delete() => handleThenable(jsObject.delete());
+                           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:126:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(jsObject.getIdToken(forceRefresh));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:132:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.linkWithCredential(jsObject, credential))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:139:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:148:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.linkWithPopup(jsObject, provider.jsObject))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:153:59:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future<void> linkWithRedirect(AuthProvider provider) => handleThenable(
+                                                          ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:160:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:171:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.reauthenticateWithPhoneNumber(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:179:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:186:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:190:28:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future<void> reload() => handleThenable(jsObject.reload());
+                           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:212:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:219:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.verifyBeforeUpdateEmail(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:224:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.unlink(jsObject, providerId))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:229:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.updateEmail(jsObject, newEmail));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:235:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.updatePassword(jsObject, newPassword));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:240:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.updatePhoneNumber(jsObject, phoneCredential));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:244:7:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.updateProfile(jsObject, profile));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:251:12:
+Error: The method 'handleThenable' isn't defined for the class 'User'.
+ - 'User' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+    return handleThenable(promise).then(IdTokenResult._fromJsObject);
+           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:455:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.applyActionCode(jsObject, oobCode));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:461:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.checkActionCode(jsObject, code));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:465:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:485:21:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+    final u = await handleThenable(
+                    ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:498:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.fetchSignInMethodsForEmail(jsObject, email))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:511:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.getRedirectResult(jsObject)).then(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:526:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.sendSignInLinkToEmail(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:562:12:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+    return handleThenable(auth_interop.setPersistence(jsObject, instance));
+           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:586:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.sendPasswordResetEmail(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:593:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.signInWithCredential(jsObject, credential))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:602:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.signInAnonymously(jsObject))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:613:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.signInWithCustomToken(jsObject, token))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:640:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.signInWithEmailAndPassword(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:646:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:662:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.signInWithPhoneNumber(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:670:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.signInWithPopup(jsObject, provider.jsObject))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:674:55:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future signInWithRedirect(AuthProvider provider) => handleThenable(
+                                                      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:678:23:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future signOut() => handleThenable(jsObject.signOut());
+                      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:696:7:
+Error: The method 'handleThenable' isn't defined for the class 'Auth'.
+ - 'Auth' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(auth_interop.verifyPasswordResetCode(jsObject, code));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:989:7:
+Error: The method 'handleThenable' isn't defined for the class 'PhoneAuthProvider'.
+ - 'PhoneAuthProvider' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(jsObject.verifyPhoneNumber(
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:1016:30:
+Error: The method 'handleThenable' isn't defined for the class 'ApplicationVerifier<T>'.
+ - 'ApplicationVerifier' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future<String> verify() => handleThenable(jsObject.verify());
+                             ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:1072:27:
+Error: The method 'handleThenable' isn't defined for the class 'RecaptchaVerifier'.
+ - 'RecaptchaVerifier' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+  Future<num> render() => handleThenable(jsObject.render());
+                          ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart:1093:7:
+Error: The method 'handleThenable' isn't defined for the class 'ConfirmationResult'.
+ - 'ConfirmationResult' is from 'package:firebase_auth_web/src/interop/auth.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/auth.dart').
+      handleThenable(jsObject.confirm(verificationCode))
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart:52:7:
+Error: The method 'handleThenable' isn't defined for the class 'MultiFactorUser'.
+ - 'MultiFactorUser' is from 'package:firebase_auth_web/src/interop/multi_factor.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart').
+      handleThenable(jsObject.getSession())
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart:63:12:
+Error: The method 'handleThenable' isn't defined for the class 'MultiFactorUser'.
+ - 'MultiFactorUser' is from 'package:firebase_auth_web/src/interop/multi_factor.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart').
+    return handleThenable(jsObject.enroll(assertion.jsObject, displayName));
+           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart:75:12:
+Error: The method 'handleThenable' isn't defined for the class 'MultiFactorUser'.
+ - 'MultiFactorUser' is from 'package:firebase_auth_web/src/interop/multi_factor.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart').
+    return handleThenable(jsObject.unenroll(multiFactorInfoId));
+           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart:150:12:
+Error: The method 'handleThenable' isn't defined for the class 'MultiFactorResolver'.
+ - 'MultiFactorResolver' is from 'package:firebase_auth_web/src/interop/multi_factor.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart').
+    return handleThenable(jsObject.resolveSignIn(assertion.jsObject))
+           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_auth_web-5.8.13/lib/src/interop/multi_factor.dart:230:12:
+Error: Method not found: 'handleThenable'.
+    return handleThenable(
+           ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart:35:7:
+Error: Method not found: 'handleThenable'.
+      handleThenable(messaging_interop.isSupported());
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart:43:7:
+Error: The method 'handleThenable' isn't defined for the class 'Messaging'.
+ - 'Messaging' is from 'package:firebase_messaging_web/src/interop/messaging.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart').
+      handleThenable(messaging_interop.deleteToken(jsObject));
+      ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart:49:27:
+Error: The method 'handleThenable' isn't defined for the class 'Messaging'.
+ - 'Messaging' is from 'package:firebase_messaging_web/src/interop/messaging.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart').
+      final token = await handleThenable(messaging_interop.getToken(
+                          ^^^^^^^^^^^^^^
+../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart:119:37:
+Error: The method 'dartify' isn't defined for the class 'MessagePayload'.
+ - 'MessagePayload' is from 'package:firebase_messaging_web/src/interop/messaging.dart' ('../../../.pub-cache/hosted/pub.dev/firebase_messaging_web-3.5.18/lib/src/interop/messaging.dart').
+  Map<String, dynamic>? get data => dartify(jsObject.data);
+                                    ^^^^^^^
+lib/features/internships/widgets/internship_card.dart:90:26:
+Error: The method 'InternshipCard' isn't defined for the class 'InternshipsScreen'.
+ - 'InternshipsScreen' is from 'package:legal_helper/features/internships/widgets/internship_card.dart' ('lib/features/internships/widgets/internship_card.dart').
+                  return InternshipCard(
+                         ^^^^^^^^^^^^^^
+lib/features/authentication/views/login_screen.dart:49:21:
+Error: Constant evaluation error:
+              const Text(
+                    ^
+lib/features/authentication/views/login_screen.dart:54:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/authentication/views/login_screen.dart:61:21:
+Error: Constant evaluation error:
+              const Text(
+                    ^
+lib/features/authentication/views/login_screen.dart:63:65:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+                                                                ^
+lib/features/authentication/views/login_screen.dart:227:24:
+Error: Constant evaluation error:
+          style: const TextStyle(
+                       ^
+lib/features/authentication/views/login_screen.dart:230:30:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+            color: AppColors.textPrimary,
+                             ^
+lib/features/authentication/views/login_screen.dart:359:26:
+Error: Constant evaluation error:
+            style: const TextStyle(
+                         ^
+lib/features/authentication/views/login_screen.dart:362:32:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+              color: AppColors.textPrimary,
+                               ^
+lib/features/authentication/views/login_screen.dart:398:26:
+Error: Constant evaluation error:
+            style: const TextStyle(
+                         ^
+lib/features/authentication/views/login_screen.dart:401:32:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+              color: AppColors.textPrimary,
+                               ^
+lib/features/authentication/views/register_screen.dart:19:23:
+Error: Constant evaluation error:
+          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
+                      ^
+lib/features/authentication/views/register_screen.dart:19:63:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
+                                                              ^
+lib/features/authentication/views/register_screen.dart:30:21:
+Error: Constant evaluation error:
+              const Text(
+                    ^
+lib/features/authentication/views/register_screen.dart:35:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/authentication/views/register_screen.dart:41:21:
+Error: Constant evaluation error:
+              const Text(
+                    ^
+lib/features/authentication/views/register_screen.dart:43:65:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+                                                                ^
+lib/features/ai_chat/views/ai_chat_screen.dart:109:37:
+Error: Constant evaluation error:
+                              const Text(
+                                    ^
+lib/features/ai_chat/views/ai_chat_screen.dart:112:52:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                                  color: AppColors.textSecondary,
+                                                   ^
+lib/features/calendar/views/calendar_screen.dart:34:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/calendar/views/calendar_screen.dart:37:40:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                      color: AppColors.textPrimary,
+                                       ^
+lib/features/calendar/views/calendar_screen.dart:137:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/calendar/views/calendar_screen.dart:140:40:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                      color: AppColors.textPrimary,
+                                       ^
+lib/features/calendar/views/calendar_screen.dart:146:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/calendar/views/calendar_screen.dart:148:40:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                      color: AppColors.textSecondary,
+                                       ^
+lib/features/billing/views/billing_screen.dart:52:17:
+Error: Constant evaluation error:
+          const Padding(
+                ^
+lib/features/billing/views/billing_screen.dart:61:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/billing/views/billing_screen.dart:127:26:
+Error: Constant evaluation error:
+            style: const TextStyle(
+                         ^
+lib/features/billing/views/billing_screen.dart:129:32:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+              color: AppColors.textSecondary,
+                               ^
+lib/features/billing/views/billing_screen.dart:177:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/billing/views/billing_screen.dart:180:40:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                      color: AppColors.textPrimary,
+                                       ^
+lib/features/billing/views/billing_screen.dart:186:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/billing/views/billing_screen.dart:188:40:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                      color: AppColors.textSecondary,
+                                       ^
+lib/features/billing/views/billing_screen.dart:194:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/billing/views/billing_screen.dart:196:40:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                      color: AppColors.textTertiary,
+                                       ^
+lib/features/billing/views/billing_screen.dart:207:32:
+Error: Constant evaluation error:
+                  style: const TextStyle(
+                               ^
+lib/features/billing/views/billing_screen.dart:210:38:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                    color: AppColors.textPrimary,
+                                     ^
+lib/features/profile/views/profile_screen.dart:127:29:
+Error: Constant evaluation error:
+                      const Text(
+                            ^
+lib/features/profile/views/profile_screen.dart:132:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/profile/views/profile_screen.dart:162:29:
+Error: Constant evaluation error:
+                      const Text(
+                            ^
+lib/features/profile/views/profile_screen.dart:167:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/profile/views/profile_screen.dart:272:24:
+Error: Constant evaluation error:
+          style: const TextStyle(
+                       ^
+lib/features/profile/views/profile_screen.dart:274:30:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+            color: AppColors.textPrimary,
+                             ^
+lib/features/profile/views/profile_screen.dart:277:25:
+Error: Constant evaluation error:
+        trailing: const Icon(
+                        ^
+lib/features/profile/views/profile_screen.dart:279:28:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+          color: AppColors.textTertiary,
+                           ^
+lib/features/home/views/citizen_home_screen.dart:44:33:
+Error: Constant evaluation error:
+                          const Text(
+                                ^
+lib/features/home/views/citizen_home_screen.dart:48:48:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                              color: AppColors.textSecondary,
+                                               ^
+lib/features/home/views/citizen_home_screen.dart:55:44:
+Error: Constant evaluation error:
+                              style: const TextStyle(
+                                           ^
+lib/features/home/views/citizen_home_screen.dart:58:50:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                                color: AppColors.textPrimary,
+                                                 ^
+lib/features/home/views/citizen_home_screen.dart:71:36:
+Error: Constant evaluation error:
+                      child: const Text(
+                                   ^
+lib/features/home/views/citizen_home_screen.dart:76:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/home/views/citizen_home_screen.dart:133:36:
+Error: Constant evaluation error:
+                      child: const Text(
+                                   ^
+lib/features/home/views/citizen_home_screen.dart:138:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/home/views/citizen_home_screen.dart:185:17:
+Error: Constant evaluation error:
+          const Column(
+                ^
+lib/features/home/views/citizen_home_screen.dart:193:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/home/views/citizen_home_screen.dart:259:25:
+Error: Constant evaluation error:
+                  const Text(
+                        ^
+lib/features/home/views/citizen_home_screen.dart:264:40:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                      color: AppColors.textPrimary,
+                                       ^
+lib/features/home/views/citizen_home_screen.dart:270:25:
+Error: Constant evaluation error:
+                  const Text(
+                        ^
+lib/features/home/views/citizen_home_screen.dart:274:40:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                      color: AppColors.textSecondary,
+                                       ^
+lib/features/home/views/citizen_home_screen.dart:280:25:
+Error: Constant evaluation error:
+                  const Text(
+                        ^
+lib/features/home/views/citizen_home_screen.dart:284:40:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                      color: AppColors.textTertiary,
+                                       ^
+lib/features/home/views/lawyer_home_screen.dart:38:33:
+Error: Constant evaluation error:
+                          const Text(
+                                ^
+lib/features/home/views/lawyer_home_screen.dart:42:48:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                              color: AppColors.textSecondary,
+                                               ^
+lib/features/home/views/lawyer_home_screen.dart:49:44:
+Error: Constant evaluation error:
+                              style: const TextStyle(
+                                           ^
+lib/features/home/views/lawyer_home_screen.dart:52:50:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                                color: AppColors.textPrimary,
+                                                 ^
+lib/features/home/views/lawyer_home_screen.dart:92:36:
+Error: Constant evaluation error:
+                      child: const Text(
+                                   ^
+lib/features/home/views/lawyer_home_screen.dart:97:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/home/views/lawyer_home_screen.dart:185:17:
+Error: Constant evaluation error:
+          const Column(
+                ^
+lib/features/home/views/lawyer_home_screen.dart:193:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/home/views/lawyer_home_screen.dart:279:26:
+Error: Constant evaluation error:
+            style: const TextStyle(
+                         ^
+lib/features/home/views/lawyer_home_screen.dart:281:32:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+              color: AppColors.textSecondary,
+                               ^
+lib/features/home/views/student_home_screen.dart:38:33:
+Error: Constant evaluation error:
+                          const Text(
+                                ^
+lib/features/home/views/student_home_screen.dart:42:48:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                              color: AppColors.textSecondary,
+                                               ^
+lib/features/home/views/student_home_screen.dart:49:44:
+Error: Constant evaluation error:
+                              style: const TextStyle(
+                                           ^
+lib/features/home/views/student_home_screen.dart:52:50:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                                color: AppColors.textPrimary,
+                                                 ^
+lib/features/home/views/student_home_screen.dart:135:36:
+Error: Constant evaluation error:
+                      child: const Text(
+                                   ^
+lib/features/home/views/student_home_screen.dart:140:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/home/views/student_home_screen.dart:228:17:
+Error: Constant evaluation error:
+          const Column(
+                ^
+lib/features/home/views/student_home_screen.dart:236:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/ai_chat/widgets/chat_input.dart:35:37:
+Error: Constant evaluation error:
+                  decoration: const InputDecoration(
+                                    ^
+lib/features/ai_chat/widgets/chat_input.dart:38:59:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                    hintStyle: TextStyle(color: AppColors.textTertiary),
+                                                          ^
+lib/features/law_library/widgets/law_card.dart:59:33:
+Error: Constant evaluation error:
+                    icon: const Icon(
+                                ^
+lib/features/law_library/widgets/law_card.dart:61:40:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                      color: AppColors.textSecondary,
+                                       ^
+lib/features/law_library/widgets/law_card.dart:69:30:
+Error: Constant evaluation error:
+                style: const TextStyle(
+                             ^
+lib/features/law_library/widgets/law_card.dart:72:36:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                  color: AppColors.textPrimary,
+                                   ^
+lib/features/law_library/widgets/law_card.dart:78:30:
+Error: Constant evaluation error:
+                style: const TextStyle(
+                             ^
+lib/features/law_library/widgets/law_card.dart:80:36:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                  color: AppColors.textSecondary,
+                                   ^
+lib/features/law_library/widgets/law_card.dart:96:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/law_library/widgets/law_card.dart:98:40:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                      color: AppColors.textTertiary,
+                                       ^
+lib/features/law_library/widgets/law_card.dart:110:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/law_library/widgets/law_card.dart:112:40:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                      color: AppColors.textTertiary,
+                                       ^
+lib/features/law_library/widgets/law_card.dart:134:38:
+Error: Constant evaluation error:
+                        style: const TextStyle(
+                                     ^
+lib/features/law_library/widgets/law_card.dart:136:44:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                          color: AppColors.textSecondary,
+                                           ^
+lib/features/documents/widgets/document_card.dart:57:40:
+Error: Constant evaluation error:
+                          style: const TextStyle(
+                                       ^
+lib/features/documents/widgets/document_card.dart:60:46:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                            color: AppColors.textPrimary,
+                                             ^
+lib/features/documents/widgets/document_card.dart:98:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/documents/widgets/document_card.dart:100:40:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+                      color: AppColors.textSecondary,
+                                       ^
+lib/features/documents/widgets/document_card.dart:116:38:
+Error: Constant evaluation error:
+                        style: const TextStyle(
+                                     ^
+lib/features/documents/widgets/document_card.dart:118:44:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                          color: AppColors.textTertiary,
+                                           ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:45:34:
+Error: Constant evaluation error:
+                    style: const TextStyle(
+                                 ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:48:40:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                      color: AppColors.textPrimary,
+                                       ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:71:38:
+Error: Constant evaluation error:
+                        style: const TextStyle(
+                                     ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:73:44:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                          color: AppColors.textTertiary,
+                                           ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:85:38:
+Error: Constant evaluation error:
+                        style: const TextStyle(
+                                     ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:87:44:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                          color: AppColors.textTertiary,
+                                           ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:99:38:
+Error: Constant evaluation error:
+                        style: const TextStyle(
+                                     ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:102:44:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                          color: AppColors.textPrimary,
+                                           ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:108:38:
+Error: Constant evaluation error:
+                        style: const TextStyle(
+                                     ^
+lib/features/lawyer_directory/widgets/lawyer_card.dart:110:44:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                          color: AppColors.textTertiary,
+                                           ^
+lib/features/profile/widgets/profile_info_tile.dart:42:32:
+Error: Constant evaluation error:
+                  style: const TextStyle(
+                               ^
+lib/features/profile/widgets/profile_info_tile.dart:44:38:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                    color: AppColors.textTertiary,
+                                     ^
+lib/features/profile/widgets/profile_info_tile.dart:50:32:
+Error: Constant evaluation error:
+                  style: const TextStyle(
+                               ^
+lib/features/profile/widgets/profile_info_tile.dart:53:38:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                    color: AppColors.textPrimary,
+                                     ^
+lib/features/settings/widgets/settings_tile.dart:39:24:
+Error: Constant evaluation error:
+          style: const TextStyle(
+                       ^
+lib/features/settings/widgets/settings_tile.dart:42:30:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+            color: AppColors.textPrimary,
+                             ^
+lib/features/settings/widgets/settings_tile.dart:47:24:
+Error: Constant evaluation error:
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                       ^
+lib/features/settings/widgets/settings_tile.dart:47:65:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                                                ^
+lib/features/home/widgets/search_bar_widget.dart:31:17:
+Error: Constant evaluation error:
+          const Icon(Icons.search, color: AppColors.textSecondary, size: 24),
+                ^
+lib/features/home/widgets/search_bar_widget.dart:31:53:
+Info: The invocation of 'textSecondary' is not allowed in a constant expression.
+          const Icon(Icons.search, color: AppColors.textSecondary, size: 24),
+                                                    ^
+lib/features/home/widgets/search_bar_widget.dart:36:33:
+Error: Constant evaluation error:
+              decoration: const InputDecoration(
+                                ^
+lib/features/home/widgets/search_bar_widget.dart:39:55:
+Info: The invocation of 'textTertiary' is not allowed in a constant expression.
+                hintStyle: TextStyle(color: AppColors.textTertiary),
+                                                      ^
+lib/features/home/widgets/feature_grid.dart:79:28:
+Error: Constant evaluation error:
+              style: const TextStyle(
+                           ^
+lib/features/home/widgets/feature_grid.dart:82:34:
+Info: The invocation of 'textPrimary' is not allowed in a constant expression.
+                color: AppColors.textPrimary,
+                                 ^
+Error: Compilation failed.
+  Command: /Users/abhishekdere/development/flutter/bin/cache/dart-sdk/bin/dart compile js --platform-binaries=/Users/abhishekdere/development/flutter/bin/cache/flutter_web_sdk/kernel --invoker=flutter_tool -Ddart.vm.product=true -DFLUTTER_VERSION=3.32.6 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=077b4a4ce1 -DFLUTTER_ENGINE_REVISION=72f2b18bb0 -DFLUTTER_DART_VERSION=3.8.1 -DFLUTTER_WEB_USE_SKIA=true -DFLUTTER_WEB_USE_SKWASM=false -DFLUTTER_WEB_CANVASKIT_URL=https://www.gstatic.com/flutter-canvaskit/72f2b18bb094f92f62a3113a8075240ebb59affa/ --native-null-assertions --no-source-maps -o /Users/abhishekdere/Aniket_Waste/Aniket new/legal_helper/.dart_tool/flutter_build/69d0a50bd8d8a5c79c9cf37b6d7e48f7/app.dill --packages=/Users/abhishekdere/Aniket_Waste/Aniket new/legal_helper/.dart_tool/package_config.json --cfe-only /Users/abhishekdere/Aniket_Waste/Aniket new/legal_helper/.dart_tool/flutter_build/69d0a50bd8d8a5c79c9cf37b6d7e48f7/main.dart
+#0      RunResult.throwException (package:flutter_tools/src/base/process.dart:118:5)
+#1      _DefaultProcessUtils.run (package:flutter_tools/src/base/process.dart:344:19)
+<asynchronous suspension>
+#2      Dart2JSTarget.build (package:flutter_tools/src/build_system/targets/web.dart:201:5)
+<asynchronous suspension>
+#3      _BuildInstance._invokeInternal (package:flutter_tools/src/build_system/build_system.dart:873:9)
+<asynchronous suspension>
+#4      Future.wait.<anonymous closure> (dart:async/future.dart:525:21)
+<asynchronous suspension>
+#5      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:811:32)
+<asynchronous suspension>
+#6      Future.wait.<anonymous closure> (dart:async/future.dart:525:21)
+<asynchronous suspension>
+#7      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:811:32)
+<asynchronous suspension>
+#8      FlutterBuildSystem.build (package:flutter_tools/src/build_system/build_system.dart:629:16)
+<asynchronous suspension>
+#9      WebBuilder.buildWeb (package:flutter_tools/src/web/compile.dart:91:34)
+<asynchronous suspension>
+#10     BuildWebCommand.runCommand (package:flutter_tools/src/commands/build_web.dart:246:5)
+<asynchronous suspension>
+#11     FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1563:27)
+<asynchronous suspension>
+#12     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#13     CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+<asynchronous suspension>
+#14     FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:494:9)
+<asynchronous suspension>
+#15     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#16     FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:431:5)
+<asynchronous suspension>
+#17     run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:98:11)
+<asynchronous suspension>
+#18     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#19     main (package:flutter_tools/executable.dart:102:3)
+<asynchronous suspension>
+
+Compiling lib/main.dart for the Web...                              4.9s
+Error: Failed to compile application for the Web.

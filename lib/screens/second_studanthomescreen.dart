@@ -15,7 +15,7 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
-    double Width = MediaQuery.of(context).size.width;
+    double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       // backgroundColor: Colors.black,
@@ -48,12 +48,10 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
           ),
           Padding(
             padding: const EdgeInsets.all(10),
-
             child: Row(
               children: [
                 Container(
-                  width: Width * 0.65,
-
+                  width: width * 0.65,
                   child: TextField(
                     decoration: InputDecoration(
                       hint: Row(
@@ -85,7 +83,6 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 6, 55, 94),
                   ),
-
                   onPressed: () {},
                   child: Text(
                     "AI support",
@@ -103,7 +100,7 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
             padding: const EdgeInsets.only(bottom: 20),
             child: Container(
               height: height * 0.12,
-              width: Width * 0.8,
+              width: width * 0.8,
               decoration: BoxDecoration(
                 color: const Color.fromARGB(255, 255, 254, 250),
                 borderRadius: BorderRadius.circular(20),
@@ -140,7 +137,7 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
             padding: const EdgeInsets.only(bottom: 20),
             child: Container(
               height: height * 0.12,
-              width: Width * 0.8,
+              width: width * 0.8,
               decoration: BoxDecoration(
                 color: const Color.fromARGB(255, 255, 254, 250),
                 borderRadius: BorderRadius.circular(20),
@@ -177,7 +174,7 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
             padding: const EdgeInsets.only(bottom: 30),
             child: Container(
               height: height * 0.12,
-              width: Width * 0.8,
+              width: width * 0.8,
               decoration: BoxDecoration(
                 color: const Color.fromARGB(255, 255, 254, 250),
                 borderRadius: BorderRadius.circular(20),
@@ -216,7 +213,6 @@ class _HomescrrenState extends State<SecondStudanthomescreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color.fromARGB(255, 6, 55, 94),
               ),
-
               onPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(

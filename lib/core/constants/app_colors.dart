@@ -4,6 +4,11 @@ import 'package:get/get.dart';
 class AppColors {
   AppColors._();
 
+  static const Color white = Colors.white;
+  static const Color white70 = Color(0xB3FFFFFF);
+  static const Color white24 = Color(0x3DFFFFFF);
+  static const Color lightBlueAccent = Colors.lightBlueAccent;
+
   // Get current theme mode
   static bool get isDarkMode => Get.isDarkMode;
 
@@ -57,12 +62,12 @@ class AppColors {
   );
 
   static LinearGradient get cardGradient => LinearGradient(
-    colors: isDarkMode
-        ? [Color(0xFF1E293B), Color(0xFF0F172A)]
-        : [Color(0xFFFFFFFF), Color(0xFFF8FAFC)],
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-  );
+        colors: isDarkMode
+            ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
+            : [const Color(0xFFFFFFFF), const Color(0xFFF8FAFC)],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      );
 
   // Divider Colors
   static Color get dividerColor =>

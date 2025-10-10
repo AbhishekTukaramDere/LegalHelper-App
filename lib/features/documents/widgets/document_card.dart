@@ -54,7 +54,7 @@ class DocumentCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           document.title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.textPrimary,
@@ -95,7 +95,7 @@ class DocumentCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     document.description,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,
                     ),
@@ -113,7 +113,7 @@ class DocumentCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         '${document.downloadCount} downloads',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textTertiary,
                         ),

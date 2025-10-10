@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../controllers/auth_controller.dart';
-import 'login_screen.dart';
+
+import '../../../core/widgets/auth_widgets.dart';
 
 class RegisterScreen extends GetView<AuthController> {
   const RegisterScreen({Key? key}) : super(key: key);
@@ -16,7 +17,7 @@ class RegisterScreen extends GetView<AuthController> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
           onPressed: () => Get.back(),
         ),
       ),
@@ -27,7 +28,7 @@ class RegisterScreen extends GetView<AuthController> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Title
-              const Text(
+              Text(
                 'Create Account',
                 style: TextStyle(
                   fontSize: 28,
@@ -38,7 +39,7 @@ class RegisterScreen extends GetView<AuthController> {
 
               const SizedBox(height: 8),
 
-              const Text(
+              Text(
                 'Join us and get legal assistance',
                 style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
               ),
@@ -46,7 +47,7 @@ class RegisterScreen extends GetView<AuthController> {
               const SizedBox(height: 40),
 
               // Name Field
-              _CustomTextField(
+              CustomTextField(
                 controller: controller.nameController,
                 label: 'Full Name',
                 hint: 'Enter your full name',
@@ -56,7 +57,7 @@ class RegisterScreen extends GetView<AuthController> {
               const SizedBox(height: 16),
 
               // Email Field
-              _CustomTextField(
+              CustomTextField(
                 controller: controller.emailController,
                 label: AppStrings.email,
                 hint: 'Enter your email',
@@ -68,7 +69,7 @@ class RegisterScreen extends GetView<AuthController> {
 
               // Password Field
               Obx(
-                () => _CustomTextField(
+                () => CustomTextField(
                   controller: controller.passwordController,
                   label: AppStrings.password,
                   hint: 'Create a password',
@@ -90,7 +91,7 @@ class RegisterScreen extends GetView<AuthController> {
 
               // Confirm Password Field
               Obx(
-                () => _CustomTextField(
+                () => CustomTextField(
                   controller: controller.confirmPasswordController,
                   label: AppStrings.confirmPassword,
                   hint: 'Confirm your password',
@@ -112,10 +113,9 @@ class RegisterScreen extends GetView<AuthController> {
 
               // Register Button
               Obx(
-                () => _PrimaryButton(
-                  onPressed: controller.isLoading.value
-                      ? null
-                      : controller.register,
+                () => PrimaryButton(
+                  onPressed:
+                      controller.isLoading.value ? null : controller.register,
                   isLoading: controller.isLoading.value,
                   label: AppStrings.register,
                 ),
@@ -144,7 +144,7 @@ class RegisterScreen extends GetView<AuthController> {
               const SizedBox(height: 24),
 
               // Google Sign In
-              _SocialButton(
+              SocialButton(
                 onPressed: controller.signInWithGoogle,
                 icon: 'https://www.google.com/favicon.ico',
                 label: AppStrings.continueWithGoogle,

@@ -106,7 +106,7 @@ class AIChatScreen extends GetView<AIChatController> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              const Text(
+                              Text(
                                 'AI is thinking...',
                                 style: TextStyle(
                                   color: AppColors.textSecondary,

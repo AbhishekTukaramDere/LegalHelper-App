@@ -35,7 +35,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Hello Student,',
                             style: TextStyle(
                               fontSize: 16,
@@ -46,7 +46,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                           Obx(
                             () => Text(
                               controller.userName.value,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.textPrimary,
@@ -100,12 +100,12 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                                   const SizedBox(height: 12),
                                   LinearProgressIndicator(
                                     value: 0.65,
-                                    backgroundColor: AppColors.textWhite
-                                        .withOpacity(0.3),
+                                    backgroundColor:
+                                        AppColors.textWhite.withOpacity(0.3),
                                     valueColor:
                                         const AlwaysStoppedAnimation<Color>(
-                                          AppColors.textWhite,
-                                        ),
+                                      AppColors.textWhite,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -132,7 +132,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: const Text(
+                      child: Text(
                         'Learning Resources',
                         style: TextStyle(
                           fontSize: 18,
@@ -225,7 +225,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
             ),
           ),
           const SizedBox(width: 12),
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(

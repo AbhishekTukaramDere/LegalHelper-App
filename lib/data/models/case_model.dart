@@ -1,47 +1,35 @@
-class CaseModel {
+class ChatMessage {
   final String id;
-  final String title;
-  final String description;
-  final String category;
-  final String court;
-  final DateTime date;
-  final String? verdict;
-  final List<String> tags;
+  final String text;
+  final bool isUser;
+  final DateTime timestamp;
+  final String? language;
 
-  CaseModel({
+  ChatMessage({
     required this.id,
-    required this.title,
-    required this.description,
-    required this.category,
-    required this.court,
-    required this.date,
-    this.verdict,
-    this.tags = const [],
+    required this.text,
+    required this.isUser,
+    required this.timestamp,
+    this.language,
   });
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'title': title,
-      'description': description,
-      'category': category,
-      'court': court,
-      'date': date.toIso8601String(),
-      'verdict': verdict,
-      'tags': tags,
+      'text': text,
+      'isUser': isUser,
+      'timestamp': timestamp.toIso8601String(),
+      'language': language,
     };
   }
 
-  factory CaseModel.fromJson(Map<String, dynamic> json) {
-    return CaseModel(
+  factory ChatMessage.fromJson(Map<String, dynamic> json) {
+    return ChatMessage(
       id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
-      category: json['category'] as String,
-      court: json['court'] as String,
-      date: DateTime.parse(json['date'] as String),
-      verdict: json['verdict'] as String?,
-      tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),
+      text: json['text'] as String,
+      isUser: json['isUser'] as bool,
+      timestamp: DateTime.parse(json['timestamp'] as String),
+      language: json['language'] as String?,
     );
   }
 }

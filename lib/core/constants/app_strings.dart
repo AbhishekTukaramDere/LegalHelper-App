@@ -57,4 +57,15 @@ class AppStrings {
   static const String acts = 'Acts';
   static const String cases = 'Cases';
   static const String simplifiedSummaries = 'Simplified Summaries';
+
+  // Home
+
+  static const String AISupport = 'AI Support'; // ✨ ADD THIS
+  static const String support = 'Support'; // ✨ ADD THIS
+
+  // Features
+
+  static const String documentTemplate = 'Document Template'; // ✨ ADD THIS
+  static const String documentSubtitle = 'Browse templates'; // ✨ ADD THIS
+  static const String ipc = 'IPC/Acts'; // ✨ ADD THIS
 }

@@ -35,7 +35,7 @@ class LawyerHomeScreen extends GetView<LawyerHomeController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Good Morning,',
                             style: TextStyle(
                               fontSize: 16,
@@ -46,7 +46,7 @@ class LawyerHomeScreen extends GetView<LawyerHomeController> {
                           Obx(
                             () => Text(
                               'Adv. ${controller.userName.value}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.textPrimary,
@@ -89,7 +89,7 @@ class LawyerHomeScreen extends GetView<LawyerHomeController> {
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: const Text(
+                      child: Text(
                         'Professional Tools',
                         style: TextStyle(
                           fontSize: 18,
@@ -182,7 +182,7 @@ class LawyerHomeScreen extends GetView<LawyerHomeController> {
             ),
           ),
           const SizedBox(width: 12),
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -276,7 +276,7 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               color: AppColors.textSecondary,
             ),

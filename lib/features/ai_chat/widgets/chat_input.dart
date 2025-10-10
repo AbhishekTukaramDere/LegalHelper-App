@@ -32,7 +32,7 @@ class ChatInput extends GetView<AIChatController> {
                 ),
                 child: TextField(
                   controller: controller.messageController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: 'Ask me anything...',
                     border: InputBorder.none,
                     hintStyle: TextStyle(color: AppColors.textTertiary),

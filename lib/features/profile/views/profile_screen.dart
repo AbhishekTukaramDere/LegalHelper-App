@@ -124,7 +124,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Account Information',
                         style: TextStyle(
                           fontSize: 18,
@@ -153,13 +153,13 @@ class ProfileScreen extends GetView<ProfileController> {
                         title: 'Language',
                         subtitle:
                             controller.user.value?.selectedLanguage == 'en'
-                            ? 'English'
-                            : 'Marathi',
+                                ? 'English'
+                                : 'Marathi',
                       ),
 
                       const SizedBox(height: 32),
 
-                      const Text(
+                      Text(
                         'Quick Actions',
                         style: TextStyle(
                           fontSize: 18,
@@ -269,12 +269,12 @@ class _ActionTile extends StatelessWidget {
         ),
         title: Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,
           ),
         ),
-        trailing: const Icon(
+        trailing: Icon(
           Icons.chevron_right,
           color: AppColors.textTertiary,
         ),

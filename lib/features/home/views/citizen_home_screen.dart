@@ -41,7 +41,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Welcome,',
                             style: TextStyle(
                               fontSize: 16,
@@ -52,7 +52,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                           Obx(
                             () => Text(
                               controller.userName.value,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.textPrimary,
@@ -68,7 +68,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                     // Quick Actions
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: const Text(
+                      child: Text(
                         'Quick Actions',
                         style: TextStyle(
                           fontSize: 18,
@@ -130,7 +130,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                     // Recent Updates
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: const Text(
+                      child: Text(
                         'Recent Updates',
                         style: TextStyle(
                           fontSize: 18,
@@ -182,7 +182,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
             ),
           ),
           const SizedBox(width: 12),
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -256,7 +256,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     'New Amendment in Criminal Law',
                     style: TextStyle(
                       fontSize: 16,
@@ -267,7 +267,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
-                  const Text(
+                  Text(
                     'The government has introduced new amendments affecting criminal proceedings...',
                     style: TextStyle(
                       fontSize: 14,
@@ -277,7 +277,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const Spacer(),
-                  const Text(
+                  Text(
                     '2 days ago',
                     style: TextStyle(
                       fontSize: 12,

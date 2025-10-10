@@ -48,9 +48,8 @@ class BillingScreen extends GetView<BillingController> {
               ),
             ),
           ),
-
-          const Padding(
-            padding: EdgeInsets.all(16.0),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
@@ -63,7 +62,6 @@ class BillingScreen extends GetView<BillingController> {
               ),
             ),
           ),
-
           Expanded(
             child: Obx(
               () => ListView.builder(
@@ -124,7 +122,7 @@ class _StatBox extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               color: AppColors.textSecondary,
             ),
@@ -174,7 +172,7 @@ class _InvoiceCard extends StatelessWidget {
                 children: [
                   Text(
                     invoice['id'],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -183,7 +181,7 @@ class _InvoiceCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     invoice['client'],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,
                     ),
@@ -191,7 +189,7 @@ class _InvoiceCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     DateFormat('MMM d, yyyy').format(invoice['date']),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textTertiary,
                     ),
@@ -204,7 +202,7 @@ class _InvoiceCard extends StatelessWidget {
               children: [
                 Text(
                   '₹${NumberFormat('#,##,###').format(invoice['amount'])}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,

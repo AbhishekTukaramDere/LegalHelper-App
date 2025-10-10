@@ -28,12 +28,12 @@ class SearchBarWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.search, color: AppColors.textSecondary, size: 24),
+          Icon(Icons.search, color: AppColors.textSecondary, size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: TextField(
               onSubmitted: onSearch,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Search legal topics, acts, cases...',
                 border: InputBorder.none,
                 hintStyle: TextStyle(color: AppColors.textTertiary),
