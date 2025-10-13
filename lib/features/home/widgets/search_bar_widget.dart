@@ -13,54 +13,74 @@ class SearchBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: AppColors.cardLight,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
         children: [
-          Icon(Icons.search, color: AppColors.textSecondary, size: 24),
-          const SizedBox(width: 12),
+          // Search TextField
           Expanded(
-            child: TextField(
-              onSubmitted: onSearch,
-              decoration: InputDecoration(
-                hintText: 'Search legal topics, acts, cases...',
-                border: InputBorder.none,
-                hintStyle: TextStyle(color: AppColors.textTertiary),
+            child: Container(
+              height: 48,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF5F5F5),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: TextField(
+                onSubmitted: onSearch,
+                decoration: const InputDecoration(
+                  hintText: "Search",
+                  hintStyle: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xFFBDBDBD),
+                  ),
+                  prefixIcon: Icon(
+                    Icons.search,
+                    color: Color(0xFFBDBDBD),
+                    size: 22,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(24)),
+                    borderSide: BorderSide.none,
+                  ),
+                  filled: true,
+                  fillColor: Color(0xFFF5F5F5),
+                ),
               ),
             ),
           ),
+          const SizedBox(width: 12),
+          // AI Support Button
           Container(
-            padding: const EdgeInsets.all(8),
+            height: 47,
             decoration: BoxDecoration(
-              gradient: AppColors.primaryGradient,
-              borderRadius: BorderRadius.circular(12),
+              color: const Color(0xFF2E3F7E),
+              borderRadius: BorderRadius.circular(24),
             ),
-            child: InkWell(
-              onTap: onVoiceSearch,
-              child: const Row(
-                children: [
-                  Icon(Icons.mic, color: AppColors.textWhite, size: 18),
-                  SizedBox(width: 4),
-                  Text(
-                    'AI Support',
-                    style: TextStyle(
-                      color: AppColors.textWhite,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onVoiceSearch,
+                borderRadius: BorderRadius.circular(24),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.mic, color: Colors.white, size: 18),
+                      SizedBox(width: 6),
+                      Text(
+                        "AI Support",
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

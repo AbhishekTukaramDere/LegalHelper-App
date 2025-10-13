@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "451253800859",
+    "project_id": "legalhepler",
+    "storage_bucket": "legalhepler.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:451253800859:android:2fd21e50b1c4e12aba9b3e",
+        "android_client_info": {
+          "package_name": "com.example.legal_helper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBykWkR0uvGTrXhXn6OVlXhNFtnKG4r4o0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -154,7 +154,7 @@ class LawyerHomeScreen extends GetView<LawyerHomeController> {
         ),
       ),
       bottomNavigationBar: _buildBottomNav(),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton.extended(heroTag: 'fab_lawyer',
         onPressed: () => Get.toNamed(Routes.AI_CHAT),
         backgroundColor: AppColors.lawyerColor,
         icon: const Icon(Icons.psychology),

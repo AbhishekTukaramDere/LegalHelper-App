@@ -1,3 +1,4 @@
+// lib/core/services/storage_service.dart
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,49 +37,61 @@ class StorageService extends GetxService {
   String get userRole => _prefs.getString('user_role') ?? 'citizen';
   Future<void> setUserRole(String role) => _prefs.setString('user_role', role);
 
+  // Store user ID
+  String? get userId => _prefs.getString('user_id');
+  Future<void> setUserId(String uid) => _prefs.setString('user_id', uid);
+
+  // Store user email
+  String? get userEmail => _prefs.getString('user_email');
+  Future<void> setUserEmail(String email) =>
+      _prefs.setString('user_email', email);
+
+  // Store display name
+  String? get displayName => _prefs.getString('display_name');
+  Future<void> setDisplayName(String name) =>
+      _prefs.setString('display_name', name);
+
   // --- Data Management ---
   Future<void> clearAllOnLogout() async {
-    // Save the theme mode before clearing
+    // Save persistent settings before clearing
     final bool darkMode = isDarkMode;
+    final String language = selectedLanguage;
+    final bool notifications = notificationsEnabled;
 
     await _prefs.clear();
 
     // Restore persistent settings after clearing
-    await setFirstLaunchComplete(); // It's not the first launch anymore
-    await setDarkMode(darkMode); // Persist the user's theme choice
+    await setFirstLaunchComplete();
+    await setDarkMode(darkMode);
+    await setLanguage(language);
+    await setNotifications(notifications);
   }
 
-  // --- Generic Methods (Use with caution) ---
+  Future<void> clearAll() async {
+    await _prefs.clear();
+  }
+
+  // --- Generic Methods ---
   Future<bool> write(String key, dynamic value) {
     if (value is String) return _prefs.setString(key, value);
     if (value is bool) return _prefs.setBool(key, value);
     if (value is int) return _prefs.setInt(key, value);
     if (value is double) return _prefs.setDouble(key, value);
     if (value is List<String>) return _prefs.setStringList(key, value);
-    // Consider logging an error for unsupported types
     return Future.value(false);
   }
 
   T? read<T>(String key) {
-    // This generic read is okay, but prefer the specific getters above
     return _prefs.get(key) as T?;
   }
 
   Future<bool> remove(String key) => _prefs.remove(key);
 
   Future<void> saveString(String key, String value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, value);
+    await _prefs.setString(key, value);
   }
 
   Future<String?> getString(String key) async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(key);
-  }
-
-  // Add this method:
-  Future<void> clearAll() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    return _prefs.getString(key);
   }
 }

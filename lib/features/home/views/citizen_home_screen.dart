@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:legal_helper/widget/menu_drawer.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../controllers/citizen_home_controller.dart';
@@ -12,13 +13,17 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
 
   @override
   Widget build(BuildContext context) {
+    final scaffoldKey = GlobalKey<ScaffoldState>();
+
     return Scaffold(
+      key: scaffoldKey,
       backgroundColor: AppColors.backgroundLight,
+      drawer: const MenuDrawer(),
       body: SafeArea(
         child: Column(
           children: [
-            // Custom App Bar
-            _buildAppBar(),
+            // Custom App Bar with Drawer Toggle
+            _buildAppBar(scaffoldKey, context),
 
             // Search Bar
             Padding(
@@ -155,6 +160,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
       ),
       bottomNavigationBar: _buildBottomNav(),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'fab_citizen',
         onPressed: () => Get.toNamed(Routes.AI_CHAT),
         backgroundColor: AppColors.primaryBlue,
         icon: const Icon(Icons.psychology),
@@ -164,11 +170,18 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
     );
   }
 
-  Widget _buildAppBar() {
+  // Custom App Bar with Drawer Button
+  Widget _buildAppBar(GlobalKey<ScaffoldState> key, BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
+          IconButton(
+            icon: const Icon(Icons.menu),
+            color: AppColors.textPrimary,
+            onPressed: () => key.currentState?.openDrawer(),
+          ),
+          const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -210,6 +223,55 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
     );
   }
 
+  // Drawer Content
+  Widget _buildDrawer() {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(gradient: AppColors.primaryGradient),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.balance, color: Colors.white, size: 40),
+                const SizedBox(height: 8),
+                Text(
+                  AppStrings.appName,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  AppStrings.tagline,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.home),
+            title: const Text('Home'),
+            onTap: () => Get.back(),
+          ),
+          ListTile(
+            leading: const Icon(Icons.person),
+            title: const Text('Profile'),
+            onTap: () => Get.toNamed(Routes.PROFILE),
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings),
+            title: const Text('Settings'),
+            onTap: () => Get.toNamed(Routes.SETTINGS),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // News Section
   Widget _buildNewsSection() {
     return SizedBox(
       height: 200,
@@ -293,6 +355,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
     );
   }
 
+  // Bottom Navigation Bar
   Widget _buildBottomNav() {
     return Obx(
       () => NavigationBar(

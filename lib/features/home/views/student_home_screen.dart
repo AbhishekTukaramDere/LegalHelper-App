@@ -197,7 +197,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
         ),
       ),
       bottomNavigationBar: _buildBottomNav(),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton.extended(heroTag: 'fab_student',
         onPressed: () => Get.toNamed(Routes.AI_CHAT),
         backgroundColor: AppColors.studentColor,
         icon: const Icon(Icons.psychology),

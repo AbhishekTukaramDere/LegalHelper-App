@@ -1,7 +1,8 @@
 enum UserRole {
   citizen,
   lawyer,
-  student;
+  student,
+  user;
 
   String get displayName {
     switch (this) {
@@ -11,6 +12,8 @@ enum UserRole {
         return 'Lawyer';
       case UserRole.student:
         return 'Student';
+      case UserRole.user:
+        return 'User';
     }
   }
 }

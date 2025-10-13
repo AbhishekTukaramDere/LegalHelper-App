@@ -1,55 +1,60 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-// Core
+import 'package:legal_helper/features/role_selection/controllers/role_selection_controller.dart';
+import 'core/services/firebase_initializer.dart';
 import 'core/services/storage_service.dart';
+import 'core/controllers/theme_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
-import 'core/controllers/theme_controller.dart'; // Import the new controller
-
-// Data & Routes
 import 'data/repositories/auth_repository.dart';
 import 'routes/app_pages.dart';
+// import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // --- Service Initialization ---
-  // Initialize critical services before the app starts
-  await Get.putAsync(() => StorageService().init());
-  Get.put(AuthRepository());
-  Get.put(ThemeController()); // Initialize our new controller
+  // ✅ Initialize Firebase once
+  await ensureFirebaseInitialized();
 
-  runApp(const LegalHelperApp());
+  // ✅ Initialize GetX services (async order matters)
+  await Get.putAsync(() => StorageService().init());
+  await Get.putAsync(() => AuthRepository().init());
+  Get.put(ThemeController());
+
+  // ✅ Initialize RoleSelectionController
+  Get.put(RoleSelectionController());
+
+  // ✅ Run App
+  runApp(LegalHelperApp(
+      isDarkMode: false)); // 👈 Set true if you want dark mode initially
 }
 
 class LegalHelperApp extends StatelessWidget {
-  const LegalHelperApp({super.key});
+  final bool isDarkMode;
+
+  const LegalHelperApp({
+    super.key,
+    required this.isDarkMode,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // Access the controller
     final themeController = Get.find<ThemeController>();
 
-    // Obx makes the widget rebuild automatically on changes
-    return Obx(() => GetMaterialApp(
-          title: 'NyaySetu - LegalHelper',
-          debugShowCheckedModeBanner: false,
-
-          // --- Dynamic Theme ---
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: themeController.themeMode, // Use the reactive value
-
-          // --- Dynamic Translations ---
-          translations: AppTranslations(),
-          locale: themeController.locale, // Use the reactive value
-          fallbackLocale: const Locale('en', 'US'),
-
-          // --- Routing ---
-          initialRoute: AppPages.INITIAL,
-          getPages: AppPages.routes,
-        ));
+    return Obx(
+      () => GetMaterialApp(
+        title: 'NyaySetu - LegalHelper',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: themeController.themeMode,
+        translations: AppTranslations(),
+        locale: themeController.locale,
+        fallbackLocale: const Locale('en', 'US'),
+        initialRoute: AppPages.INITIAL,
+        getPages: AppPages.routes,
+      ),
+    );
   }
 }

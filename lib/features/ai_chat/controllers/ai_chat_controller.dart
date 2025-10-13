@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:legal_helper/services/gemini_service.dart';
 import '../../../data/models/chat_message_model.dart';
 import '../../../core/services/storage_service.dart';
 
 class AIChatController extends GetxController {
   final StorageService _storageService = Get.find<StorageService>();
+  final GeminiService _geminiService =
+      GeminiService(); // Use Gemini instead of OpenAI
   final messageController = TextEditingController();
 
   final messages = <ChatMessage>[].obs;
@@ -13,17 +16,23 @@ class AIChatController extends GetxController {
   final scrollController = ScrollController();
 
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
+
     selectedLanguage.value = _storageService.selectedLanguage;
+
     _addWelcomeMessage();
   }
 
   void _addWelcomeMessage() {
+    final welcomeText = selectedLanguage.value == 'en'
+        ? 'Hello! I\'m your AI Legal Assistant. How can I help you today?'
+        : 'नमस्कार! मी तुमचा AI कायदेशीर सहाय्यक आहे. आज मी तुम्हाला कशी मदत करू शकतो?';
+
     messages.add(
       ChatMessage(
         id: DateTime.now().toString(),
-        text: 'Hello! I\'m your AI Legal Assistant. How can I help you today?',
+        text: welcomeText,
         isUser: false,
         timestamp: DateTime.now(),
         language: selectedLanguage.value,
@@ -50,37 +59,34 @@ class AIChatController extends GetxController {
 
     _scrollToBottom();
 
-    // Simulate AI response
+    // Get AI response from Gemini
     isLoading.value = true;
-    await Future.delayed(const Duration(seconds: 2));
 
-    // Mock AI response
-    final aiResponse = _generateMockResponse(userMessage);
+    try {
+      final aiResponse = await _geminiService.getResponse(userMessage);
 
-    messages.add(
-      ChatMessage(
-        id: DateTime.now().toString(),
-        text: aiResponse,
-        isUser: false,
-        timestamp: DateTime.now(),
-        language: selectedLanguage.value,
-      ),
-    );
-
-    isLoading.value = false;
-    _scrollToBottom();
-  }
-
-  String _generateMockResponse(String query) {
-    if (query.toLowerCase().contains('ipc') ||
-        query.toLowerCase().contains('penal')) {
-      return 'The Indian Penal Code (IPC) is the main criminal code of India. It was drafted in 1860 and came into force in 1862. Would you like to know about any specific section?';
-    } else if (query.toLowerCase().contains('right')) {
-      return 'Under the Indian Constitution, fundamental rights are guaranteed under Articles 12-35. These include Right to Equality, Right to Freedom, Right against Exploitation, and more. Which right would you like to learn about?';
-    } else if (query.toLowerCase().contains('divorce')) {
-      return 'Divorce in India is governed by various personal laws depending on religion. Under Hindu Marriage Act 1955, grounds for divorce include adultery, cruelty, desertion, conversion, mental disorder, etc. Would you like detailed information?';
-    } else {
-      return 'I understand you\'re asking about "$query". I can help you with legal information, case law, IPC sections, constitutional rights, and more. Please provide more specific details so I can assist you better.';
+      messages.add(
+        ChatMessage(
+          id: DateTime.now().toString(),
+          text: aiResponse,
+          isUser: false,
+          timestamp: DateTime.now(),
+          language: selectedLanguage.value,
+        ),
+      );
+    } catch (e) {
+      messages.add(
+        ChatMessage(
+          id: DateTime.now().toString(),
+          text: 'Sorry, I encountered an error. Please try again.',
+          isUser: false,
+          timestamp: DateTime.now(),
+          language: selectedLanguage.value,
+        ),
+      );
+    } finally {
+      isLoading.value = false;
+      _scrollToBottom();
     }
   }
 
@@ -92,8 +98,12 @@ class AIChatController extends GetxController {
       'Language Changed',
       'Language switched to ${selectedLanguage.value == "en" ? "English" : "Marathi"}',
       snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 2),
     );
-  }
+
+    // Update welcome message
+  //   _addWelcomeMessage();
+  // }
 
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {

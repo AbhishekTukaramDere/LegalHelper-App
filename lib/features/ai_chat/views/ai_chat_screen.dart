@@ -11,7 +11,7 @@ class AIChatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(AIChatController()); // Add this line
+    final controller = Get.put(AIChatController());
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -42,7 +42,7 @@ class AIChatScreen extends StatelessWidget {
                 ),
                 Text(
                   'Always here to help',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
+                  style: TextStyle(fontSize: 12),
                 ),
               ],
             ),
@@ -69,7 +69,6 @@ class AIChatScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          // Messages List
           Expanded(
             child: Obx(
               () => ListView.builder(
@@ -83,8 +82,6 @@ class AIChatScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          // Loading Indicator
           Obx(
             () => controller.isLoading.value
                 ? Container(
@@ -99,13 +96,11 @@ class AIChatScreen extends StatelessWidget {
                           ),
                           child: Row(
                             children: [
-                              SizedBox(
+                              const SizedBox(
                                 width: 16,
                                 height: 16,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: AppColors.primaryBlue,
-                                ),
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
                               ),
                               const SizedBox(width: 8),
                               Text(
@@ -123,8 +118,6 @@ class AIChatScreen extends StatelessWidget {
                   )
                 : const SizedBox.shrink(),
           ),
-
-          // Chat Input
           const ChatInput(),
         ],
       ),

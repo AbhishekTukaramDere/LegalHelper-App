@@ -49,6 +49,7 @@ class HomeWrapper extends StatelessWidget {
         ),
         body: body,
         floatingActionButton: FloatingActionButton.extended(
+          heroTag: 'fab_wrapper',
           onPressed: () => Get.toNamed(Routes.AI_CHAT),
           backgroundColor: AppColors.primaryBlue,
           foregroundColor: AppColors.textWhite,
