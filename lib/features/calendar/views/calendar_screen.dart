@@ -1,7 +1,10 @@
+// lib/features/calendar/views/calendar_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import '../../../core/constants/app_colors.dart';
+import 'package:legal_helper/core/constants/app_colors.dart';
+import 'package:legal_helper/features/calendar/widget/appointment_card.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 import '../controllers/calendar_controller.dart';
 
@@ -10,173 +13,157 @@ class CalendarScreen extends GetView<CalendarController> {
 
   @override
   Widget build(BuildContext context) {
+    // Initialize controller (if not using bindings elsewhere)
+    // Get.put(CalendarController());
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: theme.colorScheme.background,
       appBar: AppBar(
-        backgroundColor: AppColors.success,
+        backgroundColor: AppColors.success, // Match feature color
         foregroundColor: AppColors.textWhite,
         title: const Text('Calendar & Scheduling'),
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.add))],
+        actions: [
+          // Add Appointment Button
+          IconButton(
+            tooltip: 'Schedule New Appointment',
+            onPressed: () => controller.openAddEditAppointmentDialog(),
+            icon: const Icon(Icons.add_circle_outline),
+          ),
+        ],
       ),
       body: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            color: AppColors.cardLight,
-            child: Obx(
-              () => Row(
-                children: [
-                  Icon(Icons.calendar_today, color: AppColors.success),
-                  const SizedBox(width: 12),
-                  Text(
-                    DateFormat(
-                      'EEEE, MMMM d, yyyy',
-                    ).format(controller.selectedDate.value),
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: () {
-                      showDatePicker(
-                        context: context,
-                        initialDate: controller.selectedDate.value,
-                        firstDate: DateTime(2020),
-                        lastDate: DateTime(2030),
-                      ).then((date) {
-                        if (date != null) {
-                          controller.selectDate(date);
-                        }
-                      });
-                    },
-                    child: const Text('Change Date'),
-                  ),
-                ],
+          // --- TableCalendar Widget ---
+          Obx(
+            // Make the calendar itself reactive to controller changes
+            () => TableCalendar(
+              firstDay: DateTime.utc(2020, 1, 1),
+              lastDay: DateTime.utc(2030, 12, 31),
+              focusedDay: controller.focusedDay.value,
+              selectedDayPredicate: (day) =>
+                  isSameDay(controller.selectedDay.value, day),
+              calendarFormat: controller.calendarFormat.value,
+              eventLoader: controller
+                  .getEventsForDay, // Function to load events for each day
+              startingDayOfWeek: StartingDayOfWeek.monday, // Or sunday
+
+              // --- Calendar Styling ---
+              calendarStyle: CalendarStyle(
+                // Use default contrast background
+                outsideDaysVisible:
+                    false, // Hide days outside the current month
+                selectedDecoration: BoxDecoration(
+                  color: AppColors.success, // Use theme color for selection
+                  shape: BoxShape.circle,
+                ),
+                todayDecoration: BoxDecoration(
+                  color: AppColors.success.withOpacity(0.3), // Highlight today
+                  shape: BoxShape.circle,
+                ),
+                markerDecoration: BoxDecoration(
+                  // Style for event markers (dots)
+                  color: AppColors.primaryBlue,
+                  shape: BoxShape.circle,
+                ),
+                // Adjust marker size/position if needed
+                markersMaxCount: 1, // Show max 1 dot even if multiple events
               ),
+              headerStyle: HeaderStyle(
+                titleCentered: true,
+                formatButtonVisible:
+                    true, // Show button to change format (Month/Week)
+                formatButtonShowsNext: false,
+                titleTextStyle: TextStyle(
+                    fontSize: 18.0, color: theme.colorScheme.onSurface),
+                formatButtonDecoration: BoxDecoration(
+                  color: AppColors.success.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(20.0),
+                ),
+                formatButtonTextStyle: TextStyle(color: AppColors.success),
+                leftChevronIcon: Icon(Icons.chevron_left,
+                    color: theme.colorScheme.onSurface),
+                rightChevronIcon: Icon(Icons.chevron_right,
+                    color: theme.colorScheme.onSurface),
+              ),
+
+              // --- Calendar Callbacks ---
+              onDaySelected: controller.onDaySelected,
+              onFormatChanged: controller.onFormatChanged,
+              onPageChanged: controller.onPageChanged,
             ),
+          ),
+
+          const Divider(height: 1, thickness: 1), // Separator
+
+          // --- Selected Day's Appointments List ---
+          Padding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+            child: Obx(() => Text(
+                  DateFormat('EEEE, MMMM d, yyyy')
+                      .format(controller.selectedDay.value ?? DateTime.now()),
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                )),
           ),
           Expanded(
             child: Obx(() {
-              if (controller.appointments.isEmpty) {
-                return const Center(
-                  child: Text('No appointments for this date'),
+              // Show loading indicator when fetching initially or for a new range
+              if (controller.isLoading.value &&
+                  controller.selectedDayAppointments.isEmpty) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              // Show empty state if no appointments for the selected day
+              if (controller.selectedDayAppointments.isEmpty) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.event_busy_outlined,
+                            size: 60,
+                            color:
+                                theme.colorScheme.secondary.withOpacity(0.5)),
+                        const SizedBox(height: 16),
+                        Text(
+                          'No appointments scheduled for this day.',
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(color: theme.colorScheme.secondary),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 10),
+                        TextButton.icon(
+                          icon: const Icon(Icons.add_circle_outline),
+                          label: const Text('Schedule One'),
+                          onPressed: () =>
+                              controller.openAddEditAppointmentDialog(),
+                        )
+                      ],
+                    ),
+                  ),
                 );
               }
-
+              // Display the list of appointments using AppointmentCard
               return ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: controller.appointments.length,
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                itemCount: controller.selectedDayAppointments.length,
                 itemBuilder: (context, index) {
-                  final appointment = controller.appointments[index];
-                  return _AppointmentCard(appointment: appointment);
+                  final appointment = controller.selectedDayAppointments[index];
+                  return AppointmentCard(
+                    appointment: appointment,
+                    onTap: () => controller.openAddEditAppointmentDialog(
+                        appointment: appointment), // Edit on tap
+                    onDelete: () =>
+                        controller.deleteAppointmentWithConfirmation(
+                            appointment), // Delete action
+                  );
                 },
               );
             }),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _AppointmentCard extends StatelessWidget {
-  final Map<String, dynamic> appointment;
-
-  const _AppointmentCard({required this.appointment});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: AppColors.cardLight,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.success.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                children: [
-                  const Icon(Icons.access_time, color: AppColors.success),
-                  const SizedBox(height: 4),
-                  Text(
-                    appointment['time'],
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.success,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    appointment['client'],
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    appointment['type'],
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: appointment['status'] == 'confirmed'
-                          ? AppColors.success.withOpacity(0.1)
-                          : AppColors.warning.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      appointment['status'].toString().toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        color: appointment['status'] == 'confirmed'
-                            ? AppColors.success
-                            : AppColors.warning,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            IconButton(onPressed: () {}, icon: const Icon(Icons.more_vert)),
-          ],
-        ),
       ),
     );
   }

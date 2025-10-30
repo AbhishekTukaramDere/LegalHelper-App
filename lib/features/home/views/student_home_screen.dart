@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:legal_helper/features/news/controllers/news_controller.dart';
+import 'package:legal_helper/widget/menu_drawer.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../controllers/student_home_controller.dart';
@@ -12,12 +14,16 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
 
   @override
   Widget build(BuildContext context) {
+    final scaffoldKey = GlobalKey<ScaffoldState>();
+    final newsController = Get.find<NewsController>();
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      key: scaffoldKey,
+      backgroundColor: Theme.of(context).colorScheme.background,
+      drawer: const MenuDrawer(),
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            _buildAppBar(scaffoldKey, context),
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: SearchBarWidget(
@@ -39,7 +45,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                             'Hello Student,',
                             style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.textSecondary,
+                              color: Theme.of(context).colorScheme.secondary,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -49,16 +55,15 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary,
+                                color:
+                                    Theme.of(context).colorScheme.onBackground,
                               ),
                             ),
                           ),
                         ],
                       ),
                     ),
-
                     const SizedBox(height: 24),
-
                     // Progress Card
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -92,9 +97,8 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                                     '65% Complete',
                                     style: TextStyle(
                                       fontSize: 14,
-                                      color: AppColors.textWhite.withOpacity(
-                                        0.9,
-                                      ),
+                                      color:
+                                          AppColors.textWhite.withOpacity(0.9),
                                     ),
                                   ),
                                   const SizedBox(height: 12),
@@ -127,9 +131,7 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 24),
-
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Text(
@@ -137,13 +139,11 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: Theme.of(context).colorScheme.onBackground,
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 16),
-
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: FeatureGrid(
@@ -164,13 +164,15 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                             icon: Icons.article,
                             title: AppStrings.news,
                             color: AppColors.warning,
-                            onTap: () {},
+                            // onTap: () {}, // This was commented out
+                            onTap: () => Get.toNamed(
+                                Routes.NEWS), // Now links to the News screen
                           ),
                           FeatureItem(
                             icon: Icons.quiz,
                             title: AppStrings.quiz,
                             color: AppColors.primaryBlue,
-                            onTap: () {},
+                            onTap: () => Get.toNamed(Routes.QUIZ_HOME),
                           ),
                           FeatureItem(
                             icon: Icons.work,
@@ -187,7 +189,6 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                         ],
                       ),
                     ),
-
                     const SizedBox(height: 24),
                   ],
                 ),
@@ -196,8 +197,9 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(),
-      floatingActionButton: FloatingActionButton.extended(heroTag: 'fab_student',
+      bottomNavigationBar: _buildBottomNav(context),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'fab_student',
         onPressed: () => Get.toNamed(Routes.AI_CHAT),
         backgroundColor: AppColors.studentColor,
         icon: const Icon(Icons.psychology),
@@ -207,11 +209,19 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
     );
   }
 
-  Widget _buildAppBar() {
+  Widget _buildAppBar(
+      GlobalKey<ScaffoldState> scaffoldKey, BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
+          // Hamburger menu button
+          IconButton(
+            icon: const Icon(Icons.menu),
+            color: Theme.of(context).colorScheme.onBackground,
+            onPressed: () => scaffoldKey.currentState?.openDrawer(),
+            tooltip: 'Open menu',
+          ),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -233,32 +243,38 @@ class StudentHomeScreen extends GetView<StudentHomeController> {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: Theme.of(context).colorScheme.onBackground,
                 ),
               ),
               Text(
                 'Learn and Grow',
-                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               ),
             ],
           ),
           const Spacer(),
+
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(Routes.NOTIFICATIONS);
+            },
             icon: const Icon(Icons.notifications_outlined),
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onBackground,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBottomNav() {
+  Widget _buildBottomNav(BuildContext context) {
     return Obx(
       () => NavigationBar(
         selectedIndex: controller.selectedTab.value,
         onDestinationSelected: controller.changeTab,
-        backgroundColor: AppColors.cardLight,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

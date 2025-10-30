@@ -11,7 +11,7 @@ class LanguageSelectionScreen extends StatelessWidget {
     final controller = Get.put(LanguageController());
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -22,7 +22,9 @@ class LanguageSelectionScreen extends StatelessWidget {
                     const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text('choose_language'.tr,
-                style: TextStyle(fontSize: 16, color: AppColors.textSecondary)),
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Theme.of(context).colorScheme.secondary)),
             const SizedBox(height: 32),
             Obx(() => _LanguageOption(
                   title: 'English',

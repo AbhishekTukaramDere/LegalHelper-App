@@ -23,7 +23,8 @@ class LanguageController extends GetxController {
     await _storageService.setLanguage(selectedLanguage.value);
     await _storageService.setFirstLaunchComplete();
     Get.updateLocale(_getLocale(selectedLanguage.value));
-    Get.offAllNamed(Routes.ROLE_SELECTION);
+    // Changed from ROLE_SELECTION to LOGIN
+    Get.offAllNamed(Routes.LOGIN);
   }
 
   /// Translates language code to Locale.

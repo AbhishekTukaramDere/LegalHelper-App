@@ -19,28 +19,28 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDummy-Key-Replace-With-Real',
-    appId: '1:123456789:web:abcdef',
-    messagingSenderId: '123456789',
-    projectId: 'legal-helper',
-    authDomain: 'legal-helper.firebaseapp.com',
-    storageBucket: 'legal-helper.appspot.com',
+    apiKey: 'AIzaSyBykWkR0uvGTrXhXn6OVlXhNFtnKG4r4o0',
+    appId: '1:451253800859:web:2fd21e50b1c4e12aba9b3e',
+    messagingSenderId: '451253800859',
+    projectId: 'legalhepler',
+    authDomain: 'legalhepler.firebaseapp.com',
+    storageBucket: 'legalhepler.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDummy-Android-Key',
-    appId: '1:123456789:android:abcdef',
-    messagingSenderId: '123456789',
-    projectId: 'legal-helper',
-    storageBucket: 'legal-helper.appspot.com',
+    apiKey: 'AIzaSyBykWkR0uvGTrXhXn6OVlXhNFtnKG4r4o0',
+    appId: '1:451253800859:android:2fd21e50b1c4e12aba9b3e',
+    messagingSenderId: '451253800859',
+    projectId: 'legalhepler',
+    storageBucket: 'legalhepler.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDummy-iOS-Key',
-    appId: '1:123456789:ios:abcdef',
-    messagingSenderId: '123456789',
-    projectId: 'legal-helper',
-    storageBucket: 'legal-helper.appspot.com',
-    iosBundleId: 'com.example.legalHelper',
+    apiKey: 'AIzaSyBykWkR0uvGTrXhXn6OVlXhNFtnKG4r4o0',
+    appId: '1:451253800859:ios:2fd21e50b1c4e12aba9b3e',
+    messagingSenderId: '451253800859',
+    projectId: 'legalhepler',
+    storageBucket: 'legalhepler.firebasestorage.app',
+    iosBundleId: 'com.example.legal_helper',
   );
 }

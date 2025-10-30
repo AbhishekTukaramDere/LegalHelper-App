@@ -4,7 +4,7 @@ class Config {
   // This should be moved to a backend API that proxies requests to Gemini
   // For development only:
   static const String geminiApiKey = String.fromEnvironment(
-    'GEMINI_API_KEY',
+    '',
     defaultValue: '', // Leave empty in code
   );
 

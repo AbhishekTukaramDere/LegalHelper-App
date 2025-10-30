@@ -1,146 +1,210 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:legal_helper/data/models/role_enum.dart';
-import '../../data/models/user_model.dart';
+// import 'package:get/get.dart';
+// import 'package:firebase_auth/firebase_auth.dart';
+// import 'package:cloud_firestore/cloud_firestore.dart';
+// import 'package:legal_helper/core/utils/error_handler.dart'; // ✅ centralized error handler
+// import 'package:legal_helper/data/models/role_enum.dart';
+// import 'package:legal_helper/data/models/user_model.dart';
+// import '../../core/services/storage_service.dart';
 
-class FirebaseAuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+// class AuthRepository extends GetxService {
+//   final StorageService _storageService = Get.find<StorageService>();
+//   late final FirebaseAuth _auth;
+//   late final FirebaseFirestore _firestore;
 
-  // Get current Firebase user
-  User? get currentUser => _auth.currentUser;
+//   // ✅ Initialize Firebase and repository
+//   Future<AuthRepository> init() async {
+//     _auth = FirebaseAuth.instance;
+//     _firestore = FirebaseFirestore.instance;
+//     return this;
+//   }
 
-  // Auth state changes stream
-  Stream<User?> get authStateChanges => _auth.authStateChanges();
+//   // ✅ Get current Firebase user
+//   User? get currentFirebaseUser => _auth.currentUser;
 
-  // Convert Firebase User to UserModel
-  Future<UserModel?> _getUserData(String uid) async {
-    try {
-      final doc = await _firestore.collection('users').doc(uid).get();
-      if (doc.exists && doc.data() != null) {
-        return UserModel.fromJson(doc.data() as Map<String, dynamic>);
-      }
-    } catch (e) {
-      print('Error fetching user: $e');
-    }
-    return null;
-  }
+//   // ✅ Auth state changes stream
+//   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
-  // Sign up with email and password
-  Future<UserModel> signUp({
-    required String email,
-    required String password,
-    required String displayName,
-    required String role,
-  }) async {
-    try {
-      // Create user in Firebase Auth
-      final credential = await _auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+//   // ✅ Sign Up with Email/Password
+//   Future<UserModel> signUp({
+//     required String email,
+//     required String password,
+//     required String displayName,
+//     required UserRole role,
+//   }) async {
+//     try {
+//       // Create Firebase Auth user
+//       final userCredential = await _auth.createUserWithEmailAndPassword(
+//         email: email,
+//         password: password,
+//       );
 
-      // Update display name
-      await credential.user?.updateDisplayName(displayName);
+//       final firebaseUser = userCredential.user;
+//       if (firebaseUser == null) {
+//         throw Exception('Failed to create user account');
+//       }
 
-      // Create Firestore user document
-      final userModel = UserModel(
-        uid: credential.user!.uid,
-        email: email,
-        displayName: displayName,
-        role: UserRole.values.firstWhere(
-          (e) => e.name == role,
-          orElse: () => UserRole.user,
-        ),
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      );
+//       // Update display name in Firebase Auth
+//       await firebaseUser.updateDisplayName(displayName);
+//       await firebaseUser.reload();
 
-      await _firestore
-          .collection('users')
-          .doc(credential.user!.uid)
-          .set(userModel.toJson());
+//       // Create Firestore user document
+//       final now = DateTime.now();
+//       final userModel = UserModel(
+//         uid: firebaseUser.uid,
+//         email: email,
+//         displayName: displayName,
+//         role: role,
+//         createdAt: now,
+//         updatedAt: now,
+//       );
 
-      return userModel;
-    } on FirebaseAuthException catch (e) {
-      throw Exception(_handleAuthException(e));
-    }
-  }
+//       await _firestore
+//           .collection('users')
+//           .doc(firebaseUser.uid)
+//           .set(userModel.toJson());
 
-  // Sign in with email and password
-  Future<UserModel> signIn({
-    required String email,
-    required String password,
-  }) async {
-    try {
-      final credential = await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+//       // Save user info to local storage
+//       await _storageService.setLoggedIn(true);
+//       await _storageService.setUserRole(role.name);
+//       await _storageService.setUserId(firebaseUser.uid);
+//       await _storageService.setUserEmail(email);
+//       await _storageService.setDisplayName(displayName);
 
-      final user = await _getUserData(credential.user!.uid);
-      if (user == null) throw Exception('User data not found');
+//       return userModel;
+//     } on FirebaseAuthException catch (e) {
+//       // ✅ centralized handler
+//       throw Exception(handleAuthException(e));
+//     } catch (e) {
+//       throw Exception('Sign up failed: ${e.toString()}');
+//     }
+//   }
 
-      return user;
-    } on FirebaseAuthException catch (e) {
-      throw Exception(_handleAuthException(e));
-    }
-  }
+//   // ✅ Sign In with Email/Password
+//   Future<UserModel> signIn({
+//     required String email,
+//     required String password,
+//   }) async {
+//     try {
+//       final userCredential = await _auth.signInWithEmailAndPassword(
+//         email: email,
+//         password: password,
+//       );
 
-  // Sign out
-  Future<void> signOut() async => _auth.signOut();
+//       final firebaseUser = userCredential.user;
+//       if (firebaseUser == null) throw Exception('Failed to sign in');
 
-  // Get current user data
-  Future<UserModel?> getCurrentUser() async {
-    if (currentUser == null) return null;
-    return await _getUserData(currentUser!.uid);
-  }
+//       // Get user data from Firestore
+//       final userDoc =
+//           await _firestore.collection('users').doc(firebaseUser.uid).get();
 
-  // Update user profile
-  Future<void> updateProfile(UserModel user) async {
-    try {
-      await _firestore.collection('users').doc(user.uid).update(user.toJson());
-    } catch (e) {
-      throw Exception('Failed to update profile: $e');
-    }
-  }
+//       if (!userDoc.exists) throw Exception('User profile not found');
 
-  // Send password reset email
-  Future<void> sendPasswordReset(String email) async {
-    await _auth.sendPasswordResetEmail(email: email);
-  }
+//       final userModel = UserModel.fromJson(userDoc.data()!);
 
-  // Send verification email
-  Future<void> sendEmailVerification() async {
-    final user = _auth.currentUser;
-    if (user != null && !user.emailVerified) {
-      await user.sendEmailVerification();
-    }
-  }
+//       // Save user info locally
+//       await _storageService.setLoggedIn(true);
+//       await _storageService.setUserRole(userModel.role.name);
+//       await _storageService.setUserId(firebaseUser.uid);
+//       await _storageService.setUserEmail(email);
+//       if (userModel.displayName != null) {
+//         await _storageService.setDisplayName(userModel.displayName!);
+//       }
 
-  // Handle Firebase Auth exceptions
-  String _handleAuthException(FirebaseAuthException e) {
-    switch (e.code) {
-      case 'invalid-email':
-        return 'The email address is invalid';
-      case 'user-disabled':
-        return 'This user account has been disabled';
-      case 'user-not-found':
-        return 'No user found with this email';
-      case 'wrong-password':
-        return 'Incorrect password';
-      case 'email-already-in-use':
-        return 'An account already exists with this email';
-      case 'weak-password':
-        return 'Password should be at least 6 characters';
-      case 'operation-not-allowed':
-        return 'Email/password accounts are not enabled';
-      case 'too-many-requests':
-        return 'Too many attempts. Please try again later';
-      case 'network-request-failed':
-        return 'Network error. Check your connection';
-      default:
-        return 'Authentication failed: ${e.message}';
-    }
-  }
-}
+//       return userModel;
+//     } on FirebaseAuthException catch (e) {
+//       // ✅ centralized handler
+//       throw Exception(handleAuthException(e));
+//     } catch (e) {
+//       throw Exception('Sign in failed: ${e.toString()}');
+//     }
+//   }
+
+//   // ✅ Sign Out
+//   Future<void> signOut() async {
+//     try {
+//       await _auth.signOut();
+//       await _storageService.clearAllOnLogout();
+//     } catch (e) {
+//       throw Exception('Sign out failed: ${e.toString()}');
+//     }
+//   }
+
+//   // ✅ Get Current User from Firestore
+//   Future<UserModel?> getCurrentUser() async {
+//     try {
+//       final firebaseUser = _auth.currentUser;
+//       if (firebaseUser == null) {
+//         await _storageService.setLoggedIn(false);
+//         return null;
+//       }
+
+//       final userDoc =
+//           await _firestore.collection('users').doc(firebaseUser.uid).get();
+
+//       if (!userDoc.exists) return null;
+
+//       return UserModel.fromJson(userDoc.data()!);
+//     } catch (e) {
+//       return null;
+//     }
+//   }
+
+//   // ✅ Update User Profile
+//   Future<void> updateProfile(UserModel user) async {
+//     try {
+//       final firebaseUser = _auth.currentUser;
+//       if (firebaseUser == null) {
+//         throw Exception('No user is signed in');
+//       }
+
+//       // Update Firestore
+//       await _firestore.collection('users').doc(user.uid).update(user.toJson());
+
+//       // Update Firebase Auth display name if changed
+//       if (user.displayName != null &&
+//           user.displayName != firebaseUser.displayName) {
+//         await firebaseUser.updateDisplayName(user.displayName);
+//         await _storageService.setDisplayName(user.displayName!);
+//       }
+
+//       // Update local storage if role changed
+//       await _storageService.setUserRole(user.role.name);
+//     } catch (e) {
+//       throw Exception('Profile update failed: ${e.toString()}');
+//     }
+//   }
+
+//   // ✅ Reset Password
+//   Future<void> resetPassword(String email) async {
+//     try {
+//       await _auth.sendPasswordResetEmail(email: email);
+//     } on FirebaseAuthException catch (e) {
+//       throw Exception(handleAuthException(e));
+//     } catch (e) {
+//       throw Exception('Password reset failed: ${e.toString()}');
+//     }
+//   }
+
+//   // ✅ Delete Account
+//   Future<void> deleteAccount() async {
+//     try {
+//       final firebaseUser = _auth.currentUser;
+//       if (firebaseUser == null) {
+//         throw Exception('No user is signed in');
+//       }
+
+//       // Delete Firestore document
+//       await _firestore.collection('users').doc(firebaseUser.uid).delete();
+
+//       // Delete Firebase Auth account
+//       await firebaseUser.delete();
+
+//       // Clear local storage
+//       await _storageService.clearAll();
+//     } on FirebaseAuthException catch (e) {
+//       throw Exception(handleAuthException(e));
+//     } catch (e) {
+//       throw Exception('Account deletion failed: ${e.toString()}');
+//     }
+//   }
+// }

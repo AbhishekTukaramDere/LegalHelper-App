@@ -1,3 +1,5 @@
+// File: /lib/features/lawyer_directory/views/lawyer_directory_screen.dart
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
@@ -9,49 +11,65 @@ class LawyerDirectoryScreen extends GetView<LawyerDirectoryController> {
 
   @override
   Widget build(BuildContext context) {
+    final LawyerDirectoryController ctrl = Get.put(LawyerDirectoryController());
+    final theme = Theme.of(context); // Get theme data
+
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: theme.colorScheme.background,
       appBar: AppBar(
-        backgroundColor: AppColors.lawyerColor,
+        backgroundColor: AppColors.lawyerColor, // Consistent with Lawyer role
         foregroundColor: AppColors.textWhite,
-        title: const Text('Find Lawyer'),
+        title: const Text('Find Lawyer / NGO'),
       ),
       body: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            color: AppColors.cardLight,
+          // Search Bar Area - Modified Container
+          Padding(
+            // Added padding instead of container with color
+            padding: const EdgeInsets.all(16.0),
             child: TextField(
-              controller: controller.searchController,
-              onChanged: controller.searchLawyers,
+              controller: ctrl.searchController,
+              onChanged: ctrl.searchLawyers,
               decoration: InputDecoration(
                 hintText: 'Search by name, specialization, or city...',
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: AppColors.backgroundLight,
+                // Use background color for subtle fill
+                fillColor: theme.inputDecorationTheme.fillColor ??
+                    theme.colorScheme.surface.withOpacity(0.5),
+                hintStyle:
+                    TextStyle(color: theme.hintColor), // Use theme hint color
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
+                contentPadding: const EdgeInsets.symmetric(
+                    vertical: 14, horizontal: 16), // Adjust padding if needed
               ),
             ),
           ),
-
+          // Lawyer List
           Expanded(
             child: Obx(() {
-              if (controller.isLoading.value) {
+              if (ctrl.isLoading.value && ctrl.filteredLawyers.isEmpty) {
+                // Check if loading AND empty
                 return const Center(child: CircularProgressIndicator());
               }
 
-              if (controller.filteredLawyers.isEmpty) {
-                return const Center(child: Text('No lawyers found'));
+              if (ctrl.filteredLawyers.isEmpty) {
+                return Center(
+                    child: Text(
+                  'No lawyers found matching your criteria.',
+                  style: TextStyle(color: theme.colorScheme.secondary),
+                ));
               }
 
               return ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: controller.filteredLawyers.length,
+                padding: const EdgeInsets.fromLTRB(
+                    16, 0, 16, 16), // Adjusted padding
+                itemCount: ctrl.filteredLawyers.length,
                 itemBuilder: (context, index) {
-                  final lawyer = controller.filteredLawyers[index];
+                  final lawyer = ctrl.filteredLawyers[index];
                   return LawyerCard(lawyer: lawyer);
                 },
               );

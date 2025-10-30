@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/services/storage_service.dart';
-import '../../../core/constants/app_colors.dart';
+import 'package:legal_helper/core/constants/app_colors.dart';
+import 'package:legal_helper/core/services/storage_service.dart';
 
 class SettingsController extends GetxController {
-  final StorageService _storageService = Get.find<StorageService>();
+  final StorageService storageService = Get.find<StorageService>();
 
   final isDarkMode = false.obs;
   final notificationsEnabled = true.obs;
@@ -17,112 +17,100 @@ class SettingsController extends GetxController {
   }
 
   void loadSettings() {
-    isDarkMode.value = _storageService.isDarkMode;
-    notificationsEnabled.value = _storageService.notificationsEnabled;
-    biometricEnabled.value = _storageService.biometricEnabled;
+    isDarkMode.value = storageService.isDarkMode;
+    notificationsEnabled.value = storageService.notificationsEnabled;
+    biometricEnabled.value = storageService.biometricEnabled;
   }
 
   Future<void> toggleDarkMode(bool value) async {
     isDarkMode.value = value;
-    await _storageService.setDarkMode(value);
-
-    // Change theme immediately and force rebuild
+    await storageService.setDarkMode(value);
     Get.changeThemeMode(value ? ThemeMode.dark : ThemeMode.light);
-
-    // Force complete UI rebuild
     Get.forceAppUpdate();
-
     Get.snackbar(
       'Theme Changed',
       value ? 'Dark mode enabled' : 'Light mode enabled',
       snackPosition: SnackPosition.BOTTOM,
       backgroundColor: AppColors.primaryBlue,
       colorText: AppColors.textWhite,
-      duration: const Duration(seconds: 2),
+      duration: Duration(seconds: 2),
     );
   }
 
   Future<void> toggleNotifications(bool value) async {
     notificationsEnabled.value = value;
-    await _storageService.setNotifications(value);
-
+    await storageService.setNotifications(value);
     Get.snackbar(
       'Notifications',
       value ? 'Notifications enabled' : 'Notifications disabled',
       snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 2),
+      duration: Duration(seconds: 2),
     );
   }
 
   Future<void> toggleBiometric(bool value) async {
     biometricEnabled.value = value;
-    await _storageService.setBiometric(value);
-
+    await storageService.setBiometric(value);
     Get.snackbar(
       'Biometric',
       value ? 'Biometric login enabled' : 'Biometric login disabled',
       snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 2),
+      duration: Duration(seconds: 2),
     );
   }
 
-  void changeLanguage() {
+  // Pass BuildContext context here for UI dependent code
+  void changeLanguage(BuildContext context) {
     Get.defaultDialog(
       title: 'Select Language',
-      backgroundColor: Get.isDarkMode ? const Color(0xFF1E293B) : Colors.white,
-      titleStyle: TextStyle(color: AppColors.textPrimary),
+      backgroundColor: Get.isDarkMode ? Color(0xFF1E293B) : Colors.white,
+      titleStyle: TextStyle(color: Theme.of(context).colorScheme.onBackground),
       content: Column(
         children: [
-          _LanguageTile(
+          LanguageTile(
             title: 'English',
             code: 'en',
             onTap: () async {
-              await _storageService.setLanguage('en');
+              await storageService.setLanguage('en');
               Get.back();
-              Get.snackbar(
-                'Language Changed',
-                'Language set to English',
-                snackPosition: SnackPosition.BOTTOM,
-              );
+              Get.snackbar('Language Changed', 'Language set to English',
+                  snackPosition: SnackPosition.BOTTOM);
             },
           ),
-          _LanguageTile(
-            title: 'मराठी (Marathi)',
+          LanguageTile(
+            title: 'Marathi',
             code: 'mr',
             onTap: () async {
-              await _storageService.setLanguage('mr');
+              await storageService.setLanguage('mr');
               Get.back();
-              Get.snackbar(
-                'भाषा बदलली',
-                'भाषा मराठी सेट केली',
-                snackPosition: SnackPosition.BOTTOM,
-              );
+              Get.snackbar('Language Changed', 'Language set to Marathi',
+                  snackPosition: SnackPosition.BOTTOM);
             },
           ),
+          // Add more languages as needed
         ],
       ),
     );
   }
 }
 
-class _LanguageTile extends StatelessWidget {
+class LanguageTile extends StatelessWidget {
   final String title;
   final String code;
   final VoidCallback onTap;
 
-  const _LanguageTile({
+  const LanguageTile({
     required this.title,
     required this.code,
     required this.onTap,
-  });
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(
-        title,
-        style: TextStyle(color: AppColors.textPrimary),
-      ),
+      title: Text(title,
+          style: TextStyle(color: Theme.of(context).colorScheme.onBackground)),
       leading: Icon(Icons.language, color: AppColors.primaryBlue),
       onTap: onTap,
     );

@@ -1,3 +1,5 @@
+// File: /Users/abhishekdere/Aniket_Waste/Aniket_new/legal_helper/lib/data/models/case_model.dart
+
 class CaseModel {
   final String id;
   final String title;
@@ -80,7 +82,6 @@ class CaseModel {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-
     return other is CaseModel &&
         other.id == id &&
         other.title == title &&

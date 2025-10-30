@@ -1,28 +1,41 @@
+// File: /lib/features/internships/widgets/internship_card.dart
+
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:intl/intl.dart'; // For date formatting
 import '../../../core/constants/app_colors.dart';
+import '../../../data/models/job_posting_model.dart'; // Import the new model
 
 class InternshipCard extends StatelessWidget {
-  final Map<String, dynamic> internship;
+  final JobPostingModel posting; // Changed from Map to JobPostingModel
   final VoidCallback onApply;
 
   const InternshipCard({
     Key? key,
-    required this.internship,
+    required this.posting, // Updated parameter name
     required this.onApply,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // Format the posted date nicely
+    final formattedPostedDate =
+        DateFormat('dd MMM yyyy').format(posting.postedDate);
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color:
+                theme.shadowColor.withOpacity(0.05), // Use theme shadow color
             blurRadius: 10,
             spreadRadius: 1,
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -32,59 +45,65 @@ class InternshipCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Icon representing type
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: _getTypeColor(internship['type'])
-                        .withValues(alpha: 0.1),
+                    color: _getTypeColor(context, posting.postingType)
+                        .withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
-                    _getTypeIcon(internship['type']),
-                    color: _getTypeColor(internship['type']),
+                    _getTypeIcon(posting.postingType),
+                    color: _getTypeColor(context, posting.postingType),
+                    size: 24, // Slightly smaller icon
                   ),
                 ),
                 const SizedBox(width: 12),
+                // Title and Company
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        internship['title'],
-                        style: TextStyle(
-                          fontSize: 16,
+                        posting.title,
+                        style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: theme.colorScheme.onBackground,
                         ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        internship['company'],
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.primaryBlue,
+                        posting.companyName,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.primaryBlue, // Highlight company
                           fontWeight: FontWeight.w600,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(width: 8),
+                // Type Badge
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: _getTypeColor(internship['type'])
-                        .withValues(alpha: 0.1),
+                    color: _getTypeColor(context, posting.postingType)
+                        .withOpacity(0.1),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    internship['type'],
+                    posting.postingTypeDisplay, // Use getter from model
                     style: TextStyle(
-                      fontSize: 12,
-                      color: _getTypeColor(internship['type']),
+                      fontSize: 10,
+                      color: _getTypeColor(context, posting.postingType),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -92,75 +111,81 @@ class InternshipCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
+            // Location and Duration Row
             Row(
               children: [
-                Icon(
-                  Icons.location_on,
-                  size: 16,
-                  color: AppColors.textTertiary,
-                ),
+                Icon(Icons.location_on_outlined,
+                    size: 16, color: theme.colorScheme.secondary),
                 const SizedBox(width: 4),
-                Text(
-                  internship['location'],
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textSecondary,
+                Expanded(
+                  // Allow location text to wrap if needed
+                  child: Text(
+                    posting.locationTypeDisplay, // Use getter from model
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.secondary),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(width: 16),
-                Icon(
-                  Icons.access_time,
-                  size: 16,
-                  color: AppColors.textTertiary,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  internship['duration'],
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textSecondary,
+                if (posting.duration != null &&
+                    posting.duration!.isNotEmpty) ...[
+                  const SizedBox(width: 16),
+                  Icon(Icons.access_time_outlined,
+                      size: 16, color: theme.colorScheme.secondary),
+                  const SizedBox(width: 4),
+                  Text(
+                    posting.duration!,
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.secondary),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
+                ]
               ],
             ),
             const SizedBox(height: 12),
+            // Stipend and Posted Date Row
             Row(
               children: [
-                const Icon(
-                  Icons.currency_rupee,
-                  size: 16,
-                  color: AppColors.success,
-                ),
+                Icon(Icons.currency_rupee, // Rupee icon
+                    size: 16,
+                    color: AppColors.success),
                 const SizedBox(width: 4),
                 Text(
-                  internship['stipend'],
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.success,
+                  posting.stipendOrSalary ?? 'Not specified',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600, // Make stipend bold
+                    color: AppColors.success, // Use success color
                   ),
                 ),
-                const Spacer(),
+                const Spacer(), // Pushes date to the right
                 Text(
-                  'Posted ${internship['posted']}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textTertiary,
-                  ),
+                  'Posted: $formattedPostedDate',
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: AppColors.textTertiary),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const Divider(height: 24), // Add a divider
+            // Action Buttons
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      // TODO: Implement View Details (maybe show full description in a dialog or new page)
+                      Get.defaultDialog(
+                        title: posting.title,
+                        titleStyle: theme.textTheme.titleLarge,
+                        content: SingleChildScrollView(
+                            child: Text(posting.description)),
+                        confirm: TextButton(
+                            onPressed: Get.back, child: const Text("Close")),
+                      );
+                    },
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: AppColors.primaryBlue),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      side: BorderSide(color: theme.colorScheme.primary),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10), // Adjust padding
+                      textStyle: const TextStyle(fontSize: 14),
                     ),
                     child: const Text('View Details'),
                   ),
@@ -168,12 +193,14 @@ class InternshipCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: onApply,
+                    onPressed: onApply, // Use the passed callback
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryBlue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      backgroundColor: theme.colorScheme.primary,
+                      foregroundColor: theme.colorScheme.onPrimary,
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10), // Adjust padding
+                      textStyle: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.bold),
                     ),
                     child: const Text('Apply Now'),
                   ),
@@ -186,29 +213,29 @@ class InternshipCard extends StatelessWidget {
     );
   }
 
-  Color _getTypeColor(String type) {
+  // Helper to get color based on PostingType
+  Color _getTypeColor(BuildContext context, PostingType type) {
     switch (type) {
-      case 'Internship':
+      case PostingType.internship:
         return AppColors.primaryBlue;
-      case 'Job':
+      case PostingType.job:
         return AppColors.success;
-      case 'Remote':
-        return AppColors.citizenColor;
+      case PostingType.other:
       default:
-        return AppColors.textSecondary;
+        return Theme.of(context).colorScheme.secondary;
     }
   }
 
-  IconData _getTypeIcon(String type) {
+  // Helper to get icon based on PostingType
+  IconData _getTypeIcon(PostingType type) {
     switch (type) {
-      case 'Internship':
-        return Icons.school;
-      case 'Job':
-        return Icons.work;
-      case 'Remote':
-        return Icons.laptop;
-      default:
+      case PostingType.internship:
+        return Icons.school_outlined;
+      case PostingType.job:
         return Icons.work_outline;
+      case PostingType.other:
+      default:
+        return Icons.assignment_ind_outlined;
     }
   }
 }

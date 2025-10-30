@@ -1,6 +1,8 @@
+// lib/features/home/views/citizen_home_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:legal_helper/widget/menu_drawer.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../controllers/citizen_home_controller.dart';
@@ -8,24 +10,25 @@ import '../../../routes/app_routes.dart';
 import '../widgets/search_bar_widget.dart';
 import '../widgets/feature_grid.dart';
 
+import '../../news/controllers/news_controller.dart';
+import '../../../data/models/news_article_model.dart';
+
 class CitizenHomeScreen extends GetView<CitizenHomeController> {
-  const CitizenHomeScreen({Key? key}) : super(key: key);
+  const CitizenHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final scaffoldKey = GlobalKey<ScaffoldState>();
+    final newsController = Get.find<NewsController>();
 
     return Scaffold(
       key: scaffoldKey,
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       drawer: const MenuDrawer(),
       body: SafeArea(
         child: Column(
           children: [
-            // Custom App Bar with Drawer Toggle
             _buildAppBar(scaffoldKey, context),
-
-            // Search Bar
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: SearchBarWidget(
@@ -33,14 +36,11 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                 onVoiceSearch: controller.onVoiceSearch,
               ),
             ),
-
-            // Content
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Welcome Section
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Column(
@@ -50,7 +50,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                             'Welcome,',
                             style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.textSecondary,
+                              color: Theme.of(context).colorScheme.secondary,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -60,17 +60,15 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary,
+                                color:
+                                    Theme.of(context).colorScheme.onBackground,
                               ),
                             ),
                           ),
                         ],
                       ),
                     ),
-
                     const SizedBox(height: 24),
-
-                    // Quick Actions
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Text(
@@ -78,14 +76,11 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: Theme.of(context).colorScheme.onBackground,
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 16),
-
-                    // Feature Grid
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: FeatureGrid(
@@ -118,21 +113,28 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                             icon: Icons.article,
                             title: AppStrings.news,
                             color: AppColors.info,
-                            onTap: () {},
+                            onTap: () => Get.toNamed(Routes.NEWS),
                           ),
                           FeatureItem(
                             icon: Icons.gavel,
                             title: AppStrings.knowYourRights,
                             color: AppColors.citizenColor,
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(Routes.KNOW_YOUR_RIGHTS);
+                            },
+                          ),
+                          FeatureItem(
+                            icon: Icons.post_add, // Or Icons.work_outline
+                            title: 'Post A Job', // Your desired title
+                            color: AppColors
+                                .studentColor, // Example color, choose one you like
+                            onTap: () => Get.toNamed(Routes
+                                .POST_OPPORTUNITY), // Navigate to the posting screen
                           ),
                         ],
                       ),
                     ),
-
                     const SizedBox(height: 32),
-
-                    // Recent Updates
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Text(
@@ -140,16 +142,12 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: Theme.of(context).colorScheme.onBackground,
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 16),
-
-                    // News Cards
-                    _buildNewsSection(),
-
+                    _buildNewsSection(context, newsController),
                     const SizedBox(height: 24),
                   ],
                 ),
@@ -158,7 +156,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(),
+      bottomNavigationBar: _buildBottomNav(context),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab_citizen',
         onPressed: () => Get.toNamed(Routes.AI_CHAT),
@@ -170,7 +168,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
     );
   }
 
-  // Custom App Bar with Drawer Button
+  // Custom App Bar with Drawer Button and Notification Icon
   Widget _buildAppBar(GlobalKey<ScaffoldState> key, BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -178,7 +176,7 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
         children: [
           IconButton(
             icon: const Icon(Icons.menu),
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onBackground,
             onPressed: () => key.currentState?.openDrawer(),
           ),
           const SizedBox(width: 8),
@@ -203,165 +201,160 @@ class CitizenHomeScreen extends GetView<CitizenHomeController> {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: Theme.of(context).colorScheme.onBackground,
                 ),
               ),
               Text(
                 AppStrings.tagline,
-                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               ),
             ],
           ),
           const Spacer(),
           IconButton(
-            onPressed: () {},
+            onPressed: () => Get.toNamed(Routes.NOTIFICATIONS),
             icon: const Icon(Icons.notifications_outlined),
-            color: AppColors.textPrimary,
+            color: Theme.of(context).colorScheme.onBackground,
           ),
         ],
       ),
     );
   }
 
-  // Drawer Content
-  Widget _buildDrawer() {
-    return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          DrawerHeader(
-            decoration: BoxDecoration(gradient: AppColors.primaryGradient),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.balance, color: Colors.white, size: 40),
-                const SizedBox(height: 8),
-                Text(
-                  AppStrings.appName,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Text(
-                  AppStrings.tagline,
-                  style: const TextStyle(color: Colors.white70, fontSize: 12),
-                ),
-              ],
-            ),
+  // Responsive News Section
+  Widget _buildNewsSection(
+      BuildContext context, NewsController newsController) {
+    return Obx(() {
+      if (newsController.isLoading.value &&
+          newsController.newsArticles.isEmpty) {
+        return SizedBox(
+          height: MediaQuery.of(context).size.height * 0.25,
+          child: const Center(
+            child: CircularProgressIndicator(),
           ),
-          ListTile(
-            leading: const Icon(Icons.home),
-            title: const Text('Home'),
-            onTap: () => Get.back(),
-          ),
-          ListTile(
-            leading: const Icon(Icons.person),
-            title: const Text('Profile'),
-            onTap: () => Get.toNamed(Routes.PROFILE),
-          ),
-          ListTile(
-            leading: const Icon(Icons.settings),
-            title: const Text('Settings'),
-            onTap: () => Get.toNamed(Routes.SETTINGS),
-          ),
-        ],
-      ),
-    );
-  }
+        );
+      }
 
-  // News Section
-  Widget _buildNewsSection() {
-    return SizedBox(
-      height: 200,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: 5,
-        itemBuilder: (context, index) {
-          return Container(
-            width: 300,
-            margin: const EdgeInsets.only(right: 16),
-            decoration: BoxDecoration(
-              color: AppColors.cardLight,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
+      if (newsController.newsArticles.isEmpty) {
+        return SizedBox(
+          height: MediaQuery.of(context).size.height * 0.25,
+          child: const Center(
+            child: Text('No recent news.'),
+          ),
+        );
+      }
+
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final screenWidth = MediaQuery.of(context).size.width;
+          final cardWidth = screenWidth * 0.8;
+
+          return SizedBox(
+            height: MediaQuery.of(context).size.height * 0.25,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: newsController.newsArticles.length > 3
+                  ? 3
+                  : newsController.newsArticles.length,
+              itemBuilder: (context, index) {
+                final NewsArticle article = newsController.newsArticles[index];
+                return InkWell(
+                  onTap: () =>
+                      Get.toNamed(Routes.NEWS_DETAIL, arguments: article),
+                  child: Container(
+                    width: cardWidth.clamp(280.0, 320.0),
+                    margin: const EdgeInsets.only(right: 16),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryBlue.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(20),
+                      color: Theme.of(context).colorScheme.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 10,
+                          spreadRadius: 1,
+                        ),
+                      ],
                     ),
-                    child: const Text(
-                      'Legal News',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.primaryBlue,
-                        fontWeight: FontWeight.w600,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryBlue.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              article.source,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.primaryBlue,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Flexible(
+                            child: Text(
+                              article.title,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color:
+                                    Theme.of(context).colorScheme.onBackground,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Flexible(
+                            flex: 2,
+                            child: Text(
+                              article.summary,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Theme.of(context).colorScheme.secondary,
+                              ),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            article.date,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textTertiary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'New Amendment in Criminal Law',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'The government has introduced new amendments affecting criminal proceedings...',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
-                    ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const Spacer(),
-                  Text(
-                    '2 days ago',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textTertiary,
-                    ),
-                  ),
-                ],
-              ),
+                );
+              },
             ),
           );
         },
-      ),
-    );
+      );
+    });
   }
 
   // Bottom Navigation Bar
-  Widget _buildBottomNav() {
+  Widget _buildBottomNav(BuildContext context) {
     return Obx(
       () => NavigationBar(
         selectedIndex: controller.selectedTab.value,
         onDestinationSelected: controller.changeTab,
-        backgroundColor: AppColors.cardLight,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

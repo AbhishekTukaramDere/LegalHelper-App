@@ -1,3 +1,5 @@
+// File: /lib/data/models/lawyer_model.dart
+
 class LawyerModel {
   final String id;
   final String name;
@@ -6,7 +8,11 @@ class LawyerModel {
   final int experience;
   final double rating;
   final int cases;
-  final String? photoUrl;
+  final String? photoUrl; // Optional image URL
+  final String? phone; // Added
+  final String? email; // Added
+  final String? address; // Added
+  final String? bio; // Added short description
 
   LawyerModel({
     required this.id,
@@ -17,6 +23,10 @@ class LawyerModel {
     required this.rating,
     required this.cases,
     this.photoUrl,
+    this.phone, // Added
+    this.email, // Added
+    this.address, // Added
+    this.bio, // Added
   });
 
   Map<String, dynamic> toJson() {
@@ -29,6 +39,10 @@ class LawyerModel {
       'rating': rating,
       'cases': cases,
       'photoUrl': photoUrl,
+      'phone': phone, // Added
+      'email': email, // Added
+      'address': address, // Added
+      'bio': bio, // Added
     };
   }
 
@@ -42,6 +56,10 @@ class LawyerModel {
       rating: (json['rating'] as num).toDouble(),
       cases: json['cases'] as int,
       photoUrl: json['photoUrl'] as String?,
+      phone: json['phone'] as String?, // Added
+      email: json['email'] as String?, // Added
+      address: json['address'] as String?, // Added
+      bio: json['bio'] as String?, // Added
     );
   }
 }

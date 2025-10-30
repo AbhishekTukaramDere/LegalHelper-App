@@ -12,7 +12,7 @@ class LoginScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -30,7 +30,8 @@ class LoginScreen extends GetView<AuthController> {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primaryBlue.withValues(alpha: 0.3),
+                        color: AppColors.primaryBlue
+                            .withAlpha(76), // 30% opacity ~ 0.3 * 255 = 76.5
                         blurRadius: 20,
                         spreadRadius: 2,
                       ),
@@ -61,14 +62,14 @@ class LoginScreen extends GetView<AuthController> {
                 AppStrings.tagline,
                 style: TextStyle(
                   fontSize: 16,
-                  color: AppColors.textSecondary,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
                 textAlign: TextAlign.center,
               ),
 
               const SizedBox(height: 40),
 
-              // Email Field - Remove const
+              // Email Field
               CustomTextField(
                 controller: controller.emailController,
                 label: AppStrings.email,
@@ -79,7 +80,7 @@ class LoginScreen extends GetView<AuthController> {
 
               const SizedBox(height: 16),
 
-              // Password Field - Remove const
+              // Password Field with Obx for visibility toggle
               Obx(() => CustomTextField(
                     controller: controller.passwordController,
                     label: AppStrings.password,
@@ -91,7 +92,7 @@ class LoginScreen extends GetView<AuthController> {
                         controller.isPasswordVisible.value
                             ? Icons.visibility
                             : Icons.visibility_off,
-                        color: AppColors.textSecondary,
+                        color: Theme.of(context).colorScheme.secondary,
                       ),
                       onPressed: controller.togglePasswordVisibility,
                     ),
@@ -102,7 +103,9 @@ class LoginScreen extends GetView<AuthController> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    // TODO: Implement forgot password logic or navigation
+                  },
                   child: const Text(
                     AppStrings.forgotPassword,
                     style: TextStyle(
@@ -115,7 +118,7 @@ class LoginScreen extends GetView<AuthController> {
 
               const SizedBox(height: 24),
 
-              // Login Button - Remove const
+              // Login Button with loading state managed reactively
               Obx(() => PrimaryButton(
                     onPressed:
                         controller.isLoading.value ? null : controller.login,
@@ -127,24 +130,26 @@ class LoginScreen extends GetView<AuthController> {
 
               Row(
                 children: [
-                  Expanded(child: Divider(color: AppColors.dividerColor)),
+                  Expanded(
+                      child: Divider(color: Theme.of(context).dividerColor)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       'OR',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: Theme.of(context).colorScheme.secondary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-                  Expanded(child: Divider(color: AppColors.dividerColor)),
+                  Expanded(
+                      child: Divider(color: Theme.of(context).dividerColor)),
                 ],
               ),
 
               const SizedBox(height: 24),
 
-              // Google Sign In - Remove const
+              // Google Sign-In Button
               SocialButton(
                 onPressed: controller.signInWithGoogle,
                 icon: 'https://www.google.com/favicon.ico',
@@ -153,7 +158,7 @@ class LoginScreen extends GetView<AuthController> {
 
               const SizedBox(height: 16),
 
-              // Guest Login - Remove const
+              // Guest Login Button
               OutlineButton(
                 onPressed: controller.continueAsGuest,
                 label: AppStrings.continueAsGuest,
@@ -162,12 +167,14 @@ class LoginScreen extends GetView<AuthController> {
 
               const SizedBox(height: 32),
 
+              // Register Row
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     "Don't have an account? ",
-                    style: TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.secondary),
                   ),
                   TextButton(
                     onPressed: () => Get.toNamed(Routes.REGISTER),

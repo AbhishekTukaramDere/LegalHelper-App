@@ -10,7 +10,7 @@ class LawLibraryScreen extends GetView<LawLibraryController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
         backgroundColor: AppColors.primaryBlue,
         foregroundColor: AppColors.textWhite,
@@ -24,10 +24,10 @@ class LawLibraryScreen extends GetView<LawLibraryController> {
       ),
       body: Column(
         children: [
-          // Search Bar
+          // 🔍 Search Bar
           Container(
             padding: const EdgeInsets.all(16),
-            color: AppColors.cardLight,
+            color: Theme.of(context).colorScheme.surface,
             child: TextField(
               controller: controller.searchController,
               onChanged: controller.searchCases,
@@ -35,7 +35,7 @@ class LawLibraryScreen extends GetView<LawLibraryController> {
                 hintText: 'Search acts, cases, articles...',
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: AppColors.backgroundLight,
+                fillColor: Theme.of(context).colorScheme.background,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -44,44 +44,45 @@ class LawLibraryScreen extends GetView<LawLibraryController> {
             ),
           ),
 
-          // Category Filter
+          // 📂 Category Filter (fixed Obx issue)
           SizedBox(
             height: 50,
-            child: Obx(
-              () => ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                itemCount: controller.categories.length,
-                itemBuilder: (context, index) {
-                  final category = controller.categories[index];
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
+              itemCount: controller.categories.length,
+              itemBuilder: (context, index) {
+                final category = controller.categories[index];
+
+                // ✅ Wrap only the FilterChip with Obx
+                return Obx(() {
                   final isSelected =
                       controller.selectedCategory.value == category;
-
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: FilterChip(
                       label: Text(category),
                       selected: isSelected,
                       onSelected: (_) => controller.filterByCategory(category),
-                      backgroundColor: AppColors.cardLight,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
                       selectedColor: AppColors.primaryBlue,
                       labelStyle: TextStyle(
                         color: isSelected
                             ? AppColors.textWhite
-                            : AppColors.textPrimary,
+                            : Theme.of(context).colorScheme.onBackground,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   );
-                },
-              ),
+                });
+              },
             ),
           ),
 
-          // Cases List
+          // 📚 Cases List
           Expanded(
             child: Obx(() {
               if (controller.isLoading.value) {

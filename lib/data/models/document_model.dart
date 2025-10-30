@@ -1,9 +1,11 @@
+// File: /lib/data/models/document_model.dart
+
 class DocumentModel {
   final String id;
   final String title;
   final String description;
   final String category;
-  final String fileType;
+  final String fileType; // e.g., 'PDF', 'DOCX'
   final bool isPremium;
   final int downloadCount;
 
@@ -17,6 +19,7 @@ class DocumentModel {
     this.downloadCount = 0,
   });
 
+  // Convert to JSON (Optional, useful for API/database)
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -29,6 +32,7 @@ class DocumentModel {
     };
   }
 
+  // Create from JSON (Optional, useful for API/database)
   factory DocumentModel.fromJson(Map<String, dynamic> json) {
     return DocumentModel(
       id: json['id'] as String,

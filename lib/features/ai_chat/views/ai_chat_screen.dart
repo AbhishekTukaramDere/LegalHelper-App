@@ -7,14 +7,14 @@ import '../widgets/chat_input.dart';
 import '../widgets/language_toggle.dart';
 
 class AIChatScreen extends StatelessWidget {
-  const AIChatScreen({Key? key}) : super(key: key);
+  const AIChatScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(AIChatController());
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
         backgroundColor: AppColors.primaryBlue,
         foregroundColor: AppColors.textWhite,
@@ -23,6 +23,7 @@ class AIChatScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
+                // ignore: deprecated_member_use
                 color: AppColors.textWhite.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -91,7 +92,7 @@ class AIChatScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: AppColors.cardLight,
+                            color: Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -106,7 +107,8 @@ class AIChatScreen extends StatelessWidget {
                               Text(
                                 'AI is thinking...',
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
                                   fontSize: 12,
                                 ),
                               ),

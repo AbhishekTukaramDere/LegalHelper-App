@@ -1,8 +1,9 @@
+// lib/widget/menu_drawer.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:legal_helper/core/controllers/theme_controller.dart'; // Ensure this is imported
 import '../core/constants/app_colors.dart';
 import '../core/services/storage_service.dart';
-import '../features/settings/controllers/settings_controller.dart';
 import '../routes/app_routes.dart';
 
 class MenuDrawer extends StatelessWidget {
@@ -11,103 +12,93 @@ class MenuDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final storage = Get.find<StorageService>();
-    final settings = Get.put(SettingsController(), permanent: true);
+    final themeController = Get.find<ThemeController>();
 
     final name = storage.read<String>('user_name') ?? 'User';
-    final role = storage.userRole; // e.g., 'Citizen' | 'Lawyer' | 'Student'
+    final role = storage.userRole; // 'citizen' | 'lawyer' | 'student'
     final email = storage.read<String>('user_email') ?? '';
 
     return Drawer(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               const SizedBox(height: 12),
-              _buildProfileCard(name: name, role: role, email: email),
+              _buildProfileCard(
+                context: context,
+                name: name,
+                role: role,
+                email: email,
+              ),
               const SizedBox(height: 16),
-              _buildSectionHeader('Preferences'),
+              _buildSectionHeader(context, 'Preferences'),
               const SizedBox(height: 8),
               Obx(() => _buildMenuItem(
+                    context: context,
                     icon: Icons.dark_mode_outlined,
                     title: 'Dark Mode',
-                    subtitle: settings.isDarkMode.value
+                    subtitle: themeController.themeMode == ThemeMode.dark
                         ? 'Dark theme enabled'
                         : 'Light theme enabled',
                     trailing: Switch(
-                      value: settings.isDarkMode.value,
-                      onChanged: settings.toggleDarkMode,
+                      value: themeController.themeMode == ThemeMode.dark,
+                      onChanged: (_) => themeController.toggleTheme(),
                     ),
-                    onTap: () {
-                      settings.toggleDarkMode(!settings.isDarkMode.value);
-                    },
+                    onTap: themeController.toggleTheme,
                   )),
-              _buildMenuItem(
-                icon: Icons.language_outlined,
-                title: 'Language',
-                subtitle: _langLabel(storage.selectedLanguage),
-                showArrow: true,
-                onTap: settings.changeLanguage,
-              ),
-              _buildMenuItem(
-                icon: Icons.text_fields_outlined,
-                title: 'Font Size',
-                subtitle: 'Customize display options',
-                showArrow: true,
-                onTap: () {
-                  // TODO: implement font size settings page
-                },
-              ),
+              // Language Menu Item - Subtitle will now update reactively thanks to ThemeController
+              // Obx(() => _buildMenuItem(
+              //       // ✨ Wrap this in Obx
+              //       context: context,
+              //       icon: Icons.language_outlined,
+              //       title: 'Language',
+              //       subtitle: _langLabel(themeController
+              //           .locale.languageCode), // ✨ Use controller's locale
+              //       showArrow: true,
+              //       onTap: () {
+              //         Get.back();
+              //         _showLanguageDialog();
+              //       },
+              //     )),
+
+              //////////////////////////////////////////////////
+              ///
+              ///
+              ///
+              ///
+
+              // ------------------------------------------------------------
               const SizedBox(height: 16),
-              _buildSectionHeader('Information'),
+              _buildSectionHeader(context, 'Navigate'),
               const SizedBox(height: 8),
               _buildMenuItem(
-                icon: Icons.info_outline_rounded,
-                title: 'About Us',
-                showArrow: true,
-                onTap: () {
-                  // TODO: navigate to about page
-                },
-              ),
-              _buildMenuItem(
-                icon: Icons.privacy_tip_outlined,
-                title: 'Privacy Policy',
-                showArrow: true,
-                onTap: () {
-                  // TODO: navigate to privacy policy page
-                },
-              ),
-              _buildMenuItem(
-                icon: Icons.question_mark_rounded,
-                title: 'FAQs',
-                showArrow: true,
-                onTap: () {
-                  // TODO: navigate to FAQs page
-                },
-              ),
-              const SizedBox(height: 16),
-              _buildSectionHeader('Navigate'),
-              const SizedBox(height: 8),
-              _buildMenuItem(
-                icon: Icons.home_outlined,
-                title: 'Home',
+                context: context,
+                icon: Icons.switch_account_outlined,
+                title: 'Switch Role',
+                subtitle: 'Change your user type',
                 showArrow: true,
                 onTap: () {
                   Get.back();
-                  Get.offAllNamed(Routes.HOME);
+                  Get.toNamed(Routes.ROLE_SELECTION);
                 },
               ),
               _buildMenuItem(
-                icon: Icons.chat_outlined,
-                title: 'AI Chat',
+                // <-- Add this new item
+                context: context,
+                icon: Icons.shield_outlined, // Choose an appropriate icon
+                title: 'Know Your Rights',
+                subtitle: 'Learn about your legal rights', // Optional subtitle
                 showArrow: true,
                 onTap: () {
-                  Get.back();
-                  Get.toNamed(Routes.AI_CHAT);
+                  Get.back(); // Close the drawer first
+                  Get.toNamed(
+                      Routes.KNOW_YOUR_RIGHTS); // Navigate to the screen
                 },
               ),
               _buildMenuItem(
+                context: context,
                 icon: Icons.balance_outlined,
                 title: 'Law Library',
                 showArrow: true,
@@ -117,6 +108,7 @@ class MenuDrawer extends StatelessWidget {
                 },
               ),
               _buildMenuItem(
+                context: context,
                 icon: Icons.description_outlined,
                 title: 'Documents',
                 showArrow: true,
@@ -125,50 +117,75 @@ class MenuDrawer extends StatelessWidget {
                   Get.toNamed(Routes.DOCUMENTS);
                 },
               ),
+              if (role == 'student')
+                _buildMenuItem(
+                  context: context,
+                  icon: Icons.work_outline,
+                  title: 'Internships / Jobs',
+                  showArrow: true,
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(Routes.INTERNSHIPS);
+                  },
+                ),
+              ////////////////////////////////////////////////////
+              ///const SizedBox(height: 16),
+              _buildSectionHeader(context, 'Information'),
+              const SizedBox(height: 8),
               _buildMenuItem(
-                icon: Icons.people_alt_outlined,
-                title: 'Lawyer Directory',
+                context: context,
+                icon: Icons.info_outline_rounded,
+                title: 'About Us',
                 showArrow: true,
                 onTap: () {
                   Get.back();
-                  Get.toNamed(Routes.LAWYER_DIRECTORY);
+                  Get.toNamed(Routes.ABOUT);
                 },
               ),
               _buildMenuItem(
-                icon: Icons.calendar_month_outlined,
-                title: 'Calendar',
+                context: context,
+                icon: Icons.privacy_tip_outlined,
+                title: 'Privacy Policy',
                 showArrow: true,
                 onTap: () {
                   Get.back();
-                  Get.toNamed(Routes.CALENDAR);
+                  Get.toNamed(Routes.PRIVACY_POLICY);
                 },
               ),
               _buildMenuItem(
-                icon: Icons.receipt_long_outlined,
-                title: 'Billing',
+                context: context,
+                icon: Icons.question_mark_rounded,
+                title: 'FAQs',
                 showArrow: true,
                 onTap: () {
                   Get.back();
-                  Get.toNamed(Routes.BILLING);
+                  Get.toNamed(Routes.FAQS);
                 },
               ),
-              _buildMenuItem(
-                icon: Icons.work_outline,
-                title: 'Internships / Jobs',
-                showArrow: true,
-                onTap: () {
-                  Get.back();
-                  Get.toNamed(Routes.INTERNSHIPS);
-                },
-              ),
+
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () async {
-                    // Optional: clear session and go to login
-                    await storage.clearAll();
-                    Get.offAllNamed(Routes.LOGIN);
+                    Get.back();
+                    Get.defaultDialog(
+                      title: 'Logout',
+                      middleText: 'Are you sure you want to logout?',
+                      textConfirm: 'Yes',
+                      textCancel: 'No',
+                      confirmTextColor: AppColors.textWhite,
+                      onConfirm: () async {
+                        // Use AuthRepository for sign out which handles storage clearing
+                        // final authRepo = Get.find<AuthRepository>();
+                        // await authRepo.signOut();
+                        // Instead of direct storage clear, prefer AuthRepository's method
+                        await Get.find<StorageService>()
+                            .clearAllOnLogout(); // Keep if AuthRepo doesn't cover all cases
+                        Get.back(); // Close dialog
+                        Get.offAllNamed(Routes.LOGIN);
+                      },
+                    );
                   },
                   icon: const Icon(Icons.logout),
                   label: const Text('Logout'),
@@ -190,6 +207,80 @@ class MenuDrawer extends StatelessWidget {
     );
   }
 
+  // Show language selection dialog
+  void _showLanguageDialog() {
+    final storage = Get.find<StorageService>();
+    // ✅ GET THE THEME CONTROLLER
+    final themeController = Get.find<ThemeController>();
+
+    Get.defaultDialog(
+      title: 'Select Language',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            title: const Text('English'),
+            leading: Radio<String>(
+              value: 'en',
+              groupValue: storage.selectedLanguage,
+              onChanged: (value) {
+                // ✅ USE THEME CONTROLLER
+                if (value != null) {
+                  themeController.changeLanguage(value);
+                }
+                Get.back();
+              },
+            ),
+            onTap: () {
+              // ✅ USE THEME CONTROLLER
+              themeController.changeLanguage('en');
+              Get.back();
+            },
+          ),
+          ListTile(
+            title: const Text('Hindi'),
+            leading: Radio<String>(
+              value: 'hi',
+              groupValue: storage.selectedLanguage,
+              onChanged: (value) {
+                // ✅ USE THEME CONTROLLER
+                if (value != null) {
+                  themeController.changeLanguage(value);
+                }
+                Get.back();
+              },
+            ),
+            onTap: () {
+              // ✅ USE THEME CONTROLLER
+              themeController.changeLanguage('hi');
+              Get.back();
+            },
+          ),
+          ListTile(
+            title: const Text('Marathi'),
+            leading: Radio<String>(
+              value: 'mr',
+              groupValue: storage.selectedLanguage,
+              onChanged: (value) {
+                // ✅ USE THEME CONTROLLER
+                if (value != null) {
+                  themeController.changeLanguage(value);
+                }
+                Get.back();
+              },
+            ),
+            onTap: () {
+              // ✅ USE THEME CONTROLLER
+              themeController.changeLanguage('mr');
+              Get.back();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Helper method to get language label
   String _langLabel(String code) {
     switch (code) {
       case 'hi':
@@ -201,20 +292,32 @@ class MenuDrawer extends StatelessWidget {
     }
   }
 
+  // Build profile card widget
   Widget _buildProfileCard({
+    required BuildContext context,
     required String name,
     required String role,
     required String email,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        gradient: AppColors.cardGradient,
+        gradient: LinearGradient(
+          colors: isDark
+              ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
+              : [const Color(0xFFFFFFFF), const Color(0xFFF8FAFC)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.shadowColor,
+            color: isDark
+                ? Colors.black.withOpacity(0.3)
+                : Colors.black.withOpacity(0.1),
             blurRadius: 10,
             spreadRadius: 1,
           ),
@@ -224,43 +327,55 @@ class MenuDrawer extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(32),
-            child: Image.network(
-              'https://static.vecteezy.com/system/resources/previews/014/194/216/non_2x/avatar-icon-human-a-person-s-badge-social-media-profile-symbol-the-symbol-of-a-person-vector.jpg',
-              height: 64,
+            child: Container(
               width: 64,
-              fit: BoxFit.cover,
+              height: 64,
+              decoration: BoxDecoration(
+                color: AppColors.primaryBlue.withOpacity(0.1),
+              ),
+              child: Icon(
+                Icons.person,
+                size: 40,
+                color: AppColors.primaryBlue,
+              ),
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Wrap(
-              direction: Axis.vertical,
-              spacing: 4,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   name,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: Theme.of(context).colorScheme.onBackground,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
+                const SizedBox(height: 4),
                 Text(
-                  role,
+                  _getRoleDisplayName(role),
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: Theme.of(context).colorScheme.secondary,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                if (email.isNotEmpty)
+                if (email.isNotEmpty) ...[
+                  const SizedBox(height: 4),
                   Text(
                     email,
                     style: TextStyle(
                       color: AppColors.textTertiary,
                       fontSize: 12,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
+                ],
               ],
             ),
           ),
@@ -270,26 +385,45 @@ class MenuDrawer extends StatelessWidget {
               Get.back();
               Get.toNamed(Routes.PROFILE);
             },
-            icon: const Icon(Icons.person),
+            icon: const Icon(Icons.edit_outlined),
             color: AppColors.primaryBlue,
-            tooltip: 'Profile',
+            tooltip: 'Edit Profile',
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSectionHeader(String title) {
+  // Get display name for role
+  String _getRoleDisplayName(String role) {
+    switch (role) {
+      case 'citizen':
+        return 'Citizen';
+      case 'lawyer':
+        return 'Lawyer';
+      case 'student':
+        return 'Student';
+      default:
+        return 'User';
+    }
+  }
+
+  // Build section header widget
+  Widget _buildSectionHeader(BuildContext context, String title) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
             blurRadius: 8,
-            color: AppColors.shadowColor,
+            color: isDark
+                ? Colors.black.withOpacity(0.3)
+                : Colors.black.withOpacity(0.1),
             offset: const Offset(0, 2),
           ),
         ],
@@ -297,7 +431,7 @@ class MenuDrawer extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          color: AppColors.textPrimary,
+          color: Theme.of(context).colorScheme.onBackground,
           fontSize: 16,
           fontWeight: FontWeight.bold,
         ),
@@ -305,7 +439,9 @@ class MenuDrawer extends StatelessWidget {
     );
   }
 
+  // Build menu item widget
   Widget _buildMenuItem({
+    required BuildContext context,
     required IconData icon,
     required String title,
     String? subtitle,
@@ -313,15 +449,19 @@ class MenuDrawer extends StatelessWidget {
     Widget? trailing,
     required VoidCallback onTap,
   }) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             blurRadius: 8,
-            color: AppColors.shadowColor,
+            color: isDark
+                ? Colors.black.withOpacity(0.3)
+                : Colors.black.withOpacity(0.1),
             offset: const Offset(0, 2),
           ),
         ],
@@ -349,18 +489,20 @@ class MenuDrawer extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title,
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          )),
+                      Text(
+                        title,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onBackground,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                       if (subtitle != null) ...[
                         const SizedBox(height: 2),
                         Text(
                           subtitle,
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: Theme.of(context).colorScheme.secondary,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
@@ -369,10 +511,14 @@ class MenuDrawer extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (trailing != null) trailing,
-                if (showArrow)
-                  Icon(Icons.arrow_forward_ios,
-                      size: 16, color: AppColors.textTertiary),
+                if (trailing != null)
+                  trailing
+                else if (showArrow)
+                  Icon(
+                    Icons.arrow_forward_ios,
+                    size: 16,
+                    color: AppColors.textTertiary,
+                  ),
               ],
             ),
           ),

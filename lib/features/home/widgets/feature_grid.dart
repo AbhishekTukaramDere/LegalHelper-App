@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
 
 class FeatureItem {
   final IconData icon;
@@ -18,7 +17,7 @@ class FeatureItem {
 class FeatureGrid extends StatelessWidget {
   final List<FeatureItem> features;
 
-  const FeatureGrid({Key? key, required this.features}) : super(key: key);
+  const FeatureGrid({super.key, required this.features});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +51,7 @@ class _FeatureCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.cardLight,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -79,7 +78,7 @@ class _FeatureCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: Theme.of(context).colorScheme.onBackground,
               ),
               textAlign: TextAlign.center,
               maxLines: 2,

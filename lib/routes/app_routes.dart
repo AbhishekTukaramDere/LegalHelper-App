@@ -19,4 +19,38 @@ abstract class Routes {
   static const PROFILE = '/profile';
   static const EDIT_PROFILE = '/edit-profile';
   static const SETTINGS = '/settings';
+  static const NOTIFICATIONS = '/notifications';
+
+  static const NEWS = '/news';
+  static const NEWS_DETAIL = '/news-detail';
+  static const KNOW_YOUR_RIGHTS = '/know-your-rights';
+
+  // Quiz Routes
+  static const QUIZ_HOME = '/quiz-home';
+  static const QUIZ_TEST_LIST = '/quiz-test-list';
+  static const QUIZ_TEST = '/quiz-test';
+  static const QUIZ_RESULT = '/quiz-result';
+
+  static const LANGUAGESELECTION = '/language-selection';
+  static const ROLESELECTION = '/role-selection';
+  // Role-based home screens
+  static const CITIZEN_HOME = '/citizen-home';
+  static const STUDENT_HOME = '/student-home';
+  static const LAWYER_HOME = '/lawyer-home';
+  static const AICHAT = '/ai-chat';
+  static const LAWLIBRARY = '/law-library';
+
+  static const LAWYERDIRECTORY = '/lawyer-directory';
+
+  static const ABOUT = '/about';
+  static const PRIVACY_POLICY = '/privacy_policy';
+  static const FAQS = '/faqs';
+  static const POST_OPPORTUNITY = '/post-opportunity';
+
+  // Billing Sub-Routes (New)
+  static const BILLING_ADD_CLIENT = '/billing/add-client';
+  static const BILLING_ADD_INVOICE = '/billing/add-invoice';
+  static const BILLING_CLIENT_DETAIL = '/billing/client-detail';
+  static const BILLING_INVOICE_DETAIL = '/billing/invoice-detail';
+  static const BILLING_ADD_PAYMENT = '/billing/add-payment';
 }

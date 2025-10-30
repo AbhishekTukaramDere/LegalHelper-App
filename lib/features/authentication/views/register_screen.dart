@@ -1,9 +1,9 @@
+// lib/features/authentication/views/register_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../controllers/auth_controller.dart';
-
 import '../../../core/widgets/auth_widgets.dart';
 
 class RegisterScreen extends GetView<AuthController> {
@@ -12,12 +12,13 @@ class RegisterScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          icon: Icon(Icons.arrow_back,
+              color: Theme.of(context).colorScheme.onBackground),
           onPressed: () => Get.back(),
         ),
       ),
@@ -33,7 +34,7 @@ class RegisterScreen extends GetView<AuthController> {
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: Theme.of(context).colorScheme.onBackground,
                 ),
               ),
 
@@ -41,85 +42,85 @@ class RegisterScreen extends GetView<AuthController> {
 
               Text(
                 'Join us and get legal assistance',
-                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
-              ),
-
-              const SizedBox(height: 40),
-
-              // Name Field
-              CustomTextField(
-                controller: controller.nameController,
-                label: 'Full Name',
-                hint: 'Enter your full name',
-                prefixIcon: Icons.person_outline,
-              ),
-
-              const SizedBox(height: 16),
-
-              // Email Field
-              CustomTextField(
-                controller: controller.emailController,
-                label: AppStrings.email,
-                hint: 'Enter your email',
-                prefixIcon: Icons.email_outlined,
-                keyboardType: TextInputType.emailAddress,
-              ),
-
-              const SizedBox(height: 16),
-
-              // Password Field
-              Obx(
-                () => CustomTextField(
-                  controller: controller.passwordController,
-                  label: AppStrings.password,
-                  hint: 'Create a password',
-                  prefixIcon: Icons.lock_outline,
-                  obscureText: !controller.isPasswordVisible.value,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      controller.isPasswordVisible.value
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                      color: AppColors.textSecondary,
-                    ),
-                    onPressed: controller.togglePasswordVisibility,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 16),
-
-              // Confirm Password Field
-              Obx(
-                () => CustomTextField(
-                  controller: controller.confirmPasswordController,
-                  label: AppStrings.confirmPassword,
-                  hint: 'Confirm your password',
-                  prefixIcon: Icons.lock_outline,
-                  obscureText: !controller.isConfirmPasswordVisible.value,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      controller.isConfirmPasswordVisible.value
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                      color: AppColors.textSecondary,
-                    ),
-                    onPressed: controller.toggleConfirmPasswordVisibility,
-                  ),
-                ),
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Theme.of(context).colorScheme.secondary),
               ),
 
               const SizedBox(height: 32),
 
+              // Name Field
+              Obx(() => CustomTextField(
+                    controller: controller.nameController,
+                    label: 'Full Name',
+                    hint: 'Enter your full name',
+                    prefixIcon: Icons.person_outline,
+                    errorText: controller.nameError.value,
+                  )),
+
+              const SizedBox(height: 16),
+
+              // Email Field
+              Obx(() => CustomTextField(
+                    controller: controller.emailController,
+                    label: AppStrings.email,
+                    hint: 'Enter your email',
+                    prefixIcon: Icons.email_outlined,
+                    keyboardType: TextInputType.emailAddress,
+                    errorText: controller.emailError.value,
+                  )),
+
+              const SizedBox(height: 16),
+
+              // Password Field
+              Obx(() => CustomTextField(
+                    controller: controller.passwordController,
+                    label: AppStrings.password,
+                    hint: 'Create a password (min 6 characters)',
+                    prefixIcon: Icons.lock_outline,
+                    obscureText: !controller.isPasswordVisible.value,
+                    errorText: controller.passwordError.value,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        controller.isPasswordVisible.value
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                        color: Theme.of(context).colorScheme.secondary,
+                      ),
+                      onPressed: controller.togglePasswordVisibility,
+                    ),
+                  )),
+
+              const SizedBox(height: 16),
+
+              // Confirm Password Field
+              Obx(() => CustomTextField(
+                    controller: controller.confirmPasswordController,
+                    label: AppStrings.confirmPassword,
+                    hint: 'Confirm your password',
+                    prefixIcon: Icons.lock_outline,
+                    obscureText: !controller.isConfirmPasswordVisible.value,
+                    errorText: controller.confirmPasswordError.value,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        controller.isConfirmPasswordVisible.value
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                        color: Theme.of(context).colorScheme.secondary,
+                      ),
+                      onPressed: controller.toggleConfirmPasswordVisibility,
+                    ),
+                  )),
+
+              const SizedBox(height: 32),
+
               // Register Button
-              Obx(
-                () => PrimaryButton(
-                  onPressed:
-                      controller.isLoading.value ? null : controller.register,
-                  isLoading: controller.isLoading.value,
-                  label: AppStrings.register,
-                ),
-              ),
+              Obx(() => PrimaryButton(
+                    onPressed:
+                        controller.isLoading.value ? null : controller.register,
+                    isLoading: controller.isLoading.value,
+                    label: AppStrings.register,
+                  )),
 
               const SizedBox(height: 24),
 
@@ -132,7 +133,7 @@ class RegisterScreen extends GetView<AuthController> {
                     child: Text(
                       'OR',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: Theme.of(context).colorScheme.secondary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -144,11 +145,13 @@ class RegisterScreen extends GetView<AuthController> {
               const SizedBox(height: 24),
 
               // Google Sign In
-              SocialButton(
-                onPressed: controller.signInWithGoogle,
-                icon: 'https://www.google.com/favicon.ico',
-                label: AppStrings.continueWithGoogle,
-              ),
+              Obx(() => SocialButton(
+                    onPressed: controller.isLoading.value
+                        ? () {}
+                        : controller.signInWithGoogle,
+                    icon: 'https://www.google.com/favicon.ico',
+                    label: AppStrings.continueWithGoogle,
+                  )),
 
               const SizedBox(height: 32),
 
@@ -158,7 +161,8 @@ class RegisterScreen extends GetView<AuthController> {
                 children: [
                   Text(
                     'Already have an account? ',
-                    style: TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.secondary),
                   ),
                   TextButton(
                     onPressed: () => Get.back(),

@@ -102,8 +102,8 @@ class AIChatController extends GetxController {
     );
 
     // Update welcome message
-  //   _addWelcomeMessage();
-  // }
+    //   _addWelcomeMessage();
+  }
 
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {

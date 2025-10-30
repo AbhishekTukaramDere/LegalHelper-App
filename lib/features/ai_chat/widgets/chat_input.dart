@@ -1,17 +1,19 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controllers/ai_chat_controller.dart';
 
 class ChatInput extends GetView<AIChatController> {
-  const ChatInput({Key? key}) : super(key: key);
+  const ChatInput({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: Theme.of(context).colorScheme.surface,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -27,7 +29,7 @@ class ChatInput extends GetView<AIChatController> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: AppColors.backgroundLight,
+                  color: Theme.of(context).colorScheme.background,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: TextField(
