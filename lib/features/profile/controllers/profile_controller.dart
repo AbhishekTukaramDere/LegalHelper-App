@@ -1,15 +1,21 @@
+// lib/features/profile/controllers/profile_controller.dart
 import 'package:get/get.dart';
+import 'package:legal_helper/data/models/user_model.dart';
+import 'package:legal_helper/data/repositories/auth_repository.dart';
 import '../../../core/services/storage_service.dart';
 import '../../../routes/app_routes.dart';
 import '../../../core/constants/app_colors.dart';
 
 class ProfileController extends GetxController {
   final StorageService _storageService = Get.find<StorageService>();
+  // 1. Inject AuthRepository to get full user data
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
 
-  final userName = 'User'.obs;
-  final userEmail = 'user@example.com'.obs;
-  final userRole = 'Citizen'.obs;
-  final isLoading = false.obs;
+  // 2. Store the full user model
+  final Rxn<UserModel> user = Rxn<UserModel>();
+
+  // 3. Keep isLoading for UI feedback
+  final isLoading = true.obs;
 
   @override
   void onInit() {
@@ -17,23 +23,20 @@ class ProfileController extends GetxController {
     loadUserProfile();
   }
 
+  // 4. Update loadUserProfile to fetch from Firestore
   Future<void> loadUserProfile() async {
     isLoading.value = true;
     try {
-      final name = _storageService.read<String>('user_name');
-      final email = _storageService.read<String>('user_email');
-      final role = _storageService.userRole;
-
-      if (name != null) userName.value = name;
-      if (email != null) userEmail.value = email;
-      userRole.value = role;
+      // Fetch the full user model from the repository
+      user.value = await _authRepository.getCurrentUser();
     } catch (e) {
-      Get.snackbar('Error', 'Failed to load profile');
+      Get.snackbar('Error', 'Failed to load profile: ${e.toString()}');
     } finally {
       isLoading.value = false;
     }
   }
 
+  // 5. Logout function remains the same
   Future<void> logout() async {
     Get.defaultDialog(
       title: 'Logout',
@@ -42,7 +45,10 @@ class ProfileController extends GetxController {
       textCancel: 'No',
       confirmTextColor: AppColors.textWhite,
       onConfirm: () async {
-        await _storageService.clearAll();
+        // We still use _storageService to clear local data
+        await _storageService.clearAllOnLogout();
+        // We also sign out from Firebase
+        await _authRepository.signOut();
         Get.back();
         Get.offAllNamed(Routes.LOGIN);
       },

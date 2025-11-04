@@ -26,8 +26,7 @@ Future<void> main() async {
   Get.put(RoleSelectionController());
 
   // ✅ Run App
-  runApp(LegalHelperApp(
-      isDarkMode: false)); // 👈 Set true if you want dark mode initially
+  runApp(LegalHelperApp(isDarkMode: false));
 }
 
 class LegalHelperApp extends StatelessWidget {

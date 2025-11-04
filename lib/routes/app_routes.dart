@@ -53,4 +53,6 @@ abstract class Routes {
   static const BILLING_CLIENT_DETAIL = '/billing/client-detail';
   static const BILLING_INVOICE_DETAIL = '/billing/invoice-detail';
   static const BILLING_ADD_PAYMENT = '/billing/add-payment';
+  static const DOCUMENT_LIST = '/documents/list';
+  static const DOCUMENT_SCANNER = '/documents/scanner';
 }

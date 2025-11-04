@@ -1,3 +1,4 @@
+// lib/data/repositories/auth_repository.dart
 import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -49,6 +50,8 @@ class AuthRepository extends GetxService {
 
       // Create Firestore user document
       final now = DateTime.now();
+
+      // *** MODIFIED to use new UserModel structure ***
       final userModel = UserModel(
         uid: firebaseUser.uid,
         email: email,
@@ -56,6 +59,9 @@ class AuthRepository extends GetxService {
         role: role,
         createdAt: now,
         updatedAt: now,
+        // Initialize nested models
+        identity: UserIdentity(fullName: displayName),
+        contact: UserContact(),
       );
 
       await _firestore
@@ -89,14 +95,12 @@ class AuthRepository extends GetxService {
         email: email,
         password: password,
       );
-
       final firebaseUser = userCredential.user;
       if (firebaseUser == null) throw Exception('Failed to sign in');
 
       // Get user data from Firestore
       final userDoc =
           await _firestore.collection('users').doc(firebaseUser.uid).get();
-
       if (!userDoc.exists) throw Exception('User profile not found');
 
       final userModel = UserModel.fromJson(userDoc.data()!);
@@ -140,7 +144,6 @@ class AuthRepository extends GetxService {
 
       final userDoc =
           await _firestore.collection('users').doc(firebaseUser.uid).get();
-
       if (!userDoc.exists) return null;
 
       return UserModel.fromJson(userDoc.data()!);
@@ -149,7 +152,7 @@ class AuthRepository extends GetxService {
     }
   }
 
-  // ✅ Update User Profile
+  // ✅ *** MODIFIED Update User Profile ***
   Future<void> updateProfile(UserModel user) async {
     try {
       final firebaseUser = _auth.currentUser;
@@ -157,13 +160,18 @@ class AuthRepository extends GetxService {
         throw Exception('No user is signed in');
       }
 
-      // Update Firestore
-      await _firestore.collection('users').doc(user.uid).update(user.toJson());
+      // Update Firestore using merge to avoid overwriting fields not in the model
+      // This is safer when models evolve.
+      await _firestore
+          .collection('users')
+          .doc(user.uid)
+          .set(user.toJson(), SetOptions(merge: true));
 
       // Update Firebase Auth display name if changed
       if (user.displayName != null &&
           user.displayName != firebaseUser.displayName) {
         await firebaseUser.updateDisplayName(user.displayName);
+        // Also update local storage
         await _storageService.setDisplayName(user.displayName!);
       }
 
@@ -195,10 +203,8 @@ class AuthRepository extends GetxService {
 
       // Delete Firestore document
       await _firestore.collection('users').doc(firebaseUser.uid).delete();
-
       // Delete Firebase Auth account
       await firebaseUser.delete();
-
       // Clear local storage
       await _storageService.clearAll();
     } on FirebaseAuthException catch (e) {
